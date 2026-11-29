@@ -17,45 +17,11 @@ in
       {
         wlib,
         pkgs,
-        config,
         ...
       }:
       {
-        imports = [ wlib.modules.default ];
-        options.settings = lib.mkOption {
-          type = wlib.types.structuredValueWith { typeName = "TOML"; };
-          default = { };
-          example = lib.literalExpression ''
-            {
-              "shell" = {
-                "panel" = {
-                  "transparency_mode" = "soft";
-                };
-                "password_style" = "random";
-                "polkit_agent" = true;
-                "session" = {
-                  "grid" = true;
-                };
-                "settings_window_translucent" = true;
-              };
-            };
-          '';
-          description = ''
-            Noctalia configuration settings as an attribute set,
-          '';
-        };
+        imports = [ wlib.wrapperModules.noctalia ];
         config = {
-          env.NOCTALIA_CONFIG_HOME = "${placeholder "out"}/config";
-          passthru.tests.config-is-correct = pkgs.testers.runCommand {
-            name = "noctalia-config";
-            nativeBuildInputs = [ config.wrapper ];
-            script = ''
-              noctalia config validate
-              noctalia config export
-              touch $out
-            '';
-          };
-          package = pkgs.noctalia;
           runtimePkgs = [
             pkgs.ddcutil
             pkgs.glib
@@ -69,11 +35,6 @@ in
             pkgs.tesseract
           ];
           settings = lib.readFile ./noctalia-config.toml |> lib.fromTOML;
-          constructFiles.generatedConfig = {
-            content = lib.toJSON config.settings;
-            relPath = "config/noctalia/config.toml";
-            builder = ''${pkgs.remarshal}/bin/json2toml "$1" "$2"'';
-          };
         };
       };
 

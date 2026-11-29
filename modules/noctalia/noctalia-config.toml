@@ -19,6 +19,7 @@ end = [
 position = "right"
 scale = 1.400000013411045
 smart_auto_hide = true
+start = ["launcher", "wallpaper", "workspaces", "notes"]
 thickness = 40
 
 [brightness]
@@ -46,7 +47,7 @@ rotation = 0.0
 type = "login_box"
 
 [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
-background_color = "surface_variant"
+background_color = "surface_container"
 background_opacity = 0.88
 background_radius = 12.0
 center_password_text = false
@@ -73,7 +74,7 @@ rotation = 0.0
 type = "login_box"
 
 [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
-background_color = "surface_variant"
+background_color = "surface_container"
 background_opacity = 0.88
 background_radius = 12.0
 center_password_text = false
@@ -100,7 +101,7 @@ rotation = 0.0
 type = "login_box"
 
 [lockscreen_widgets.widget."lockscreen-login-box@winit".settings]
-background_color = "surface_variant"
+background_color = "surface_container"
 background_opacity = 0.88
 background_radius = 12.0
 center_password_text = false
@@ -123,6 +124,7 @@ enabled = [
   "icefish/phone-connect",
   "setyvii/niri-rules-studio",
   "alexander/screen-toolkit",
+  "noctalia/notes",
 ]
 
 [shell]
@@ -156,7 +158,7 @@ builtin_ids = [
   "niri",
   "qt",
 ]
-community_ids = ["zen-browser", "steam", "zathura", "fcitx5", "rio"]
+community_ids = ["zen-browser", "discord", "steam", "zathura", "fcitx5", "rio"]
 
 [wallpaper]
 directory = "/home/ssmvabaa/wallpapers"
@@ -178,6 +180,9 @@ type = "icefish/phone-connect:bar"
 
 [widget.control-center]
 custom_image = "/home/ssmvabaa/wallpapers/nixos-logomark.svg"
+
+[widget.notes]
+type = "noctalia/notes:notes"
 
 [widget.spacer_2]
 type = "spacer"
