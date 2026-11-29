@@ -7,7 +7,7 @@ let
   inherit (config.flake) packages;
 in
 {
-  flake.modules.nixos.pc =
+  flake.modules.nixos.work =
     {
       pkgs,
       config,
