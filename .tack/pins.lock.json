@@ -12,8 +12,7 @@
     "nix-flatpak": "github:gmodena/nix-flatpak/?ref=latest",
     "nix-index-database": "github:nix-community/nix-index-database",
     "nix-unstable": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
-    "nixpkgs": "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst",
-    "run0-sudo-shim": "github:lordgrimmauld/run0-sudo-shim",
+    "nixpkgs": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst",
     "sops-nix": "github:Mic92/sops-nix",
     "steam-presence": "github:JustTemmie/steam-presence",
     "tack": "github:manic-systems/tack",
@@ -115,9 +114,9 @@
     "type": "github",
     "owner": "schembriaiden",
     "repo": "helium-browser-nix-flake",
-    "rev": "b1ba6fd0405a1ca3e3a5a82b9d032a8614335fa6",
-    "narHash": "sha256-ILMSThKtQqMuBGWAhi7tMZkzmdXM1Kpgpi5J1R1q4ug=",
-    "lastModified": 1795679031,
+    "rev": "449c7ce94f72f551faa9ed7f6ccb350a8f4d1487",
+    "narHash": "sha256-8OFGhv2FutUkm6BW6wRx2fhWtjWC+lJg+8kcTXGXJwk=",
+    "lastModified": 1795765376,
     "public": true
   },
   "inshellah": {
@@ -157,25 +156,17 @@
   },
   "nix-unstable": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1125864.2786a2a72088/nixexprs.tar.zst?lastModified=1795234589&rev=2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
-    "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
-    "narHash": "sha256-pAEASBc6wof0S58XcSEdZoQ2iFQDkCnZwH+wFLrkd1Q=",
-    "lastModified": 1795234589
+    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1131287.78cc855faf43/nixexprs.tar.zst?lastModified=1795761588&rev=78cc855faf4382e44b781c23bf9f456b924ef0e2",
+    "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
+    "narHash": "sha256-ezVcMHqgm9JpcUJTp2LqhdBJ52vlvU2Xkl9SobPzJFk=",
+    "lastModified": 1795761588
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.15079.0dc498bfe49b/nixexprs.tar.zst?lastModified=1795370043&rev=0dc498bfe49baeb18b0f9891e800b53bb2603193",
-    "rev": "0dc498bfe49baeb18b0f9891e800b53bb2603193",
-    "narHash": "sha256-RThZ6/XvhVczW74iClJaGo9+fXjvfm5mvvzTy6hrcYU=",
-    "lastModified": 1795370043
-  },
-  "run0-sudo-shim": {
-    "type": "github",
-    "owner": "lordgrimmauld",
-    "repo": "run0-sudo-shim",
-    "rev": "9fa985ddb9dc7f4d66aa7bfc3bc3188e4aa1d727",
-    "narHash": "sha256-J/I7VPXpOwNtEk9H+lbZVT+xJYBsSKgnMlwzlVIJSWk=",
-    "lastModified": 1782890834
+    "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11beta392.8ce6465c7afa/nixexprs.tar.zst?lastModified=1795832974&rev=8ce6465c7afa9179ae4f6d785e1f06dc1a5a6862",
+    "rev": "8ce6465c7afa9179ae4f6d785e1f06dc1a5a6862",
+    "narHash": "sha256-4w+xq6uX2CL/k7MdF4agWfPhFoo5PhcnBTRkt9oMa4g=",
+    "lastModified": 1795832974
   },
   "rust-analyzer": {
     "type": "github",
@@ -215,9 +206,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "treefmt-nix",
-    "rev": "b7b56d3c8833016c650ca542b1230e6130299741",
-    "narHash": "sha256-/C0FK2Fwq0aWE/GADYyYbAIdQeGfYBbWMin3tfks1NA=",
-    "lastModified": 1795615686,
+    "rev": "36bb2486e0426bb2b4bee60f62378aa45f8a74e2",
+    "narHash": "sha256-gd/ELBtxxNGVD6f4pGBsQw3E/Yd6u0qfbZHT2E7NGvQ=",
+    "lastModified": 1795894162,
     "public": true
   },
   "wrappers": {
@@ -233,9 +224,9 @@
     "type": "github",
     "owner": "0xc000022070",
     "repo": "zen-browser-flake",
-    "rev": "abbd61739b1d73fe0c2c4413143efb9ccafea59e",
-    "narHash": "sha256-hZTHT7oXTrxXi36tKUN4G0lElMgnHQ1nVEV02qxXRZ0=",
-    "lastModified": 1795668840,
+    "rev": "ed08e41d9a627fa6cf1152533ce68bc396a9b984",
+    "narHash": "sha256-NBAj12UPxwCzkGSbiAuIxVtQHJHPrgtuXhfHZwIU1HM=",
+    "lastModified": 1795908903,
     "public": true
   }
 }

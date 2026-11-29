@@ -14,7 +14,6 @@ codeberg-tarball = "https://codeberg.org/{path}/archive/main.tar.gz"
 # all_follow maps input names to the top-level pin they follow
 # opt out per-input with exclude_follow
 [all_follow]
-# Nixpkgs is completely cooked, defer to whatever lockfiles they have
 nixpkgs = ["nixpkgs-stable", "nixpkgs-lib"]
 # wrappers = "wrappers"
 treefmt-nix = "treefmt-nix"
@@ -55,7 +54,6 @@ url = "github:hercules-ci/flake-parts"
 
 [inputs.inshellah]
 url = "github:manic-systems/inshellah/"
-exclude_follow = ["nixpkgs"]
 
 [inputs.microvm]
 url = "github:microvm-nix/microvm.nix"
@@ -64,13 +62,10 @@ url = "github:microvm-nix/microvm.nix"
 url = "github:nix-community/nix-index-database"
 
 [inputs.nixpkgs]
-url = "np:nixos-26.05"
+url = "np:nixos-26.11"
 
 [inputs.nix-unstable]
 url = "np:nixos-unstable"
-
-[inputs.run0-sudo-shim]
-url = "github:lordgrimmauld/run0-sudo-shim"
 
 [inputs.sops-nix]
 url = "github:Mic92/sops-nix"
