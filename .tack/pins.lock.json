@@ -11,7 +11,6 @@
     "microvm": "github:microvm-nix/microvm.nix",
     "nix-flatpak": "github:gmodena/nix-flatpak/?ref=latest",
     "nix-index-database": "github:nix-community/nix-index-database",
-    "nix-unstable": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
     "nixpkgs": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst",
     "sops-nix": "github:Mic92/sops-nix",
     "steam-presence": "github:JustTemmie/steam-presence",
@@ -153,13 +152,6 @@
     "narHash": "sha256-p1dA8lUFQTLJfDI2gaTZQ+CcMKw3nxvyHNbwpVMy2rY=",
     "lastModified": 1795345257,
     "public": true
-  },
-  "nix-unstable": {
-    "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1131287.78cc855faf43/nixexprs.tar.zst?lastModified=1795761588&rev=78cc855faf4382e44b781c23bf9f456b924ef0e2",
-    "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
-    "narHash": "sha256-ezVcMHqgm9JpcUJTp2LqhdBJ52vlvU2Xkl9SobPzJFk=",
-    "lastModified": 1795761588
   },
   "nixpkgs": {
     "type": "tarball",

@@ -10,7 +10,6 @@ in
   flake.modules.nixos.pc =
     {
       pkgs,
-      unstablePkgs,
       config,
       ...
     }:
@@ -38,7 +37,7 @@ in
         # services.printing.logLevel = "debug";
         printing.drivers = [
           bizhub-225i
-          unstablePkgs.epson-202101w
+          pkgs.epson-202101w
           pkgs.foo2zjs
           pkgs.gutenprint-bin
         ];

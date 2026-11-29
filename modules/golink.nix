@@ -4,9 +4,8 @@
 
 _: {
   flake.modules.nixos.homelab =
-    { unstablePkgs, ... }:
+    { pkgs, ... }:
     let
-      pkgs = unstablePkgs;
       dbDir = "/var/lib/golink/data";
       dbPath = "${dbDir}/golink.db";
     in

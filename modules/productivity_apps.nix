@@ -4,21 +4,20 @@
 
 _:
 let
-  affinity = { unstablePkgs, ... }: {
+  affinity = { pkgs, ... }: {
     nix.settings = {
       substituters = [ "https://cache.forall.systems" ];
       trusted-public-keys = [
         "cache.forall.systems:5PmD7QO4MSF8YgyRZtkSGXRDo96H3bybIf2SsQh8ScI="
       ];
     };
-    environment.systemPackages = [ unstablePkgs.affinity-v3 ];
+    environment.systemPackages = [ pkgs.affinity-v3 ];
   };
   productivity =
     {
       pkgs,
       lib,
       config,
-      unstablePkgs,
       ...
     }:
     let
@@ -37,9 +36,9 @@ let
         pkgs.mesa.opencl
         pkgs.wineWow64Packages.stagingFull
         pkgs.krita
-        unstablePkgs.faugus-launcher
-        unstablePkgs.wpsoffice-cn
-        unstablePkgs.libreoffice-qt
+        pkgs.faugus-launcher
+        pkgs.wpsoffice-cn
+        pkgs.libreoffice-qt
         # pkgs.affinity-v3
       ];
       i18n.inputMethod = {

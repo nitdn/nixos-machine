@@ -64,9 +64,6 @@ url = "github:nix-community/nix-index-database"
 [inputs.nixpkgs]
 url = "np:nixos-26.11"
 
-[inputs.nix-unstable]
-url = "np:nixos-unstable"
-
 [inputs.sops-nix]
 url = "github:Mic92/sops-nix"
 

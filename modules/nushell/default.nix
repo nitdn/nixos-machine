@@ -65,7 +65,6 @@ in
       {
         pkgs,
         config,
-        unstablePkgs,
         ...
       }:
       let
@@ -74,7 +73,6 @@ in
       {
         wrappers.nushell-pc = {
           enable = true;
-          pkgs = lib.mkForce unstablePkgs;
           "config.nu".content = config.programs.cade.shellSnippets.nushell;
         };
         imports = [ inputs.cade.nixosModules.default ];

@@ -106,10 +106,10 @@ in
     packages.zen-wrapped = firefox-wrapper pkgs;
   };
   flake.modules.nixos.pc =
-    { unstablePkgs, config, ... }:
+    { pkgs, config, ... }:
     {
       environment.systemPackages = [
-        (firefox-wrapper unstablePkgs)
+        (firefox-wrapper pkgs)
         inputs.helium-browser.packages.${config.nixpkgs.hostPlatform.system}.default
       ];
     };

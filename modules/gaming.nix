@@ -103,7 +103,7 @@ in
           pkgs.easyeffects
           # pkgs.lutris
           pkgs.umu-launcher
-          # unstablePkgs.concord-tui
+          pkgs.vesktop
           pkgs.arrpc
           pkgs.itch
         ];

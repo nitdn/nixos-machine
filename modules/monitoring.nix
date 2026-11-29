@@ -10,7 +10,7 @@ in
   flake.modules.nixos = {
     homelab =
       {
-        unstablePkgs,
+        pkgs,
         config,
         lib,
         ...
@@ -27,7 +27,7 @@ in
         };
         services.beszel.hub = {
           enable = true;
-          package = unstablePkgs.beszel;
+          package = pkgs.beszel;
           environment = {
             APP_URL = "https://${svcHostname}";
             TRUSTED_AUTH_HEADER = "Tailscale-User-Login";
@@ -38,13 +38,13 @@ in
     pc =
       {
         config,
-        unstablePkgs,
+        pkgs,
         ...
       }:
       {
         sops.secrets.beszel = { };
         services.beszel.agent = {
-          package = unstablePkgs.beszel;
+          package = pkgs.beszel;
           enable = true;
           smartmon.enable = true;
           environmentFile = config.sops.secrets.beszel.path;

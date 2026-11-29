@@ -23,7 +23,6 @@ in
     {
       pkgs,
       system,
-      unstablePkgs,
       ...
     }:
     let
@@ -47,9 +46,6 @@ in
       _module.args = {
         pkgs = pkgsBuilder {
           src = inputs.nixpkgs;
-        };
-        unstablePkgs = pkgsBuilder {
-          src = inputs.nix-unstable;
           overlays = [
             inputs.affinity-nix.overlays.default
           ];
@@ -88,7 +84,7 @@ in
         "_**"
         ".tack/*"
       ];
-      wrappers.pkgs = unstablePkgs;
+      wrappers.pkgs = pkgs;
     };
 
   systems = [

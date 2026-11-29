@@ -6,7 +6,6 @@ _: {
   flake.modules.nixos = {
     pc =
       {
-        unstablePkgs,
         config,
         lib,
         ...
@@ -14,7 +13,6 @@ _: {
       {
         services.tailscale = {
           enable = true;
-          package = unstablePkgs.tailscale;
           useRoutingFeatures = lib.mkDefault "client";
           openFirewall = true;
         };
@@ -36,7 +34,6 @@ _: {
       };
     homelab =
       {
-        unstablePkgs,
         config,
         lib,
         ...
@@ -64,7 +61,6 @@ _: {
         config.services.tailscale.useRoutingFeatures = "server";
         config.services.tsidp = {
           enable = true;
-          package = unstablePkgs.tsidp;
           # OIDC providers tend to use their internal resolvers
           settings.enableFunnel = true;
 

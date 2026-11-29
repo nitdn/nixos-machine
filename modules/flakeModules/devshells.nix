@@ -8,21 +8,12 @@
       inputs',
       pkgs,
       config,
-      unstablePkgs,
       ...
     }:
-    let
-      inherit (unstablePkgs) nufmt;
-    in
-
     {
       devShells.default = pkgs.mkShell {
         TACK_NIX_CONF_TOKENS = "1";
-        packages = [
-          # config.packages.kakoune-pc # insanely borked
-          nufmt
-        ]
-        ++ lib.attrValues {
+        packages = lib.attrValues {
           inherit (config.packages) jujutsu-pc;
           inherit (inputs'.tack.packages) tack;
           inherit (pkgs)
@@ -33,6 +24,7 @@
             kdlfmt
             meld
             nixd
+            nufmt
             onefetch
             pandoc
             reuse
