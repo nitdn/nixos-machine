@@ -48,7 +48,8 @@ _: {
           default = [ ];
           description = "Tailscale Service VIPs (v4 and/or v6) to assign to lo.";
         };
-        config.networking.interfaces.tailscale0 = {
+        config.networking.interfaces.lo = {
+          name = "lo";
           ipv4.addresses = map (a: {
             address = a;
             prefixLength = 32;

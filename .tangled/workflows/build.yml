@@ -10,23 +10,62 @@ when:
 
 engine: microvm
 image: nixos
+audience: api.tailscale.com/Tbe2bvkvBR21CNTRL-kL2mQ3N18n11CNTRL
+
+substituters:
+  https://cache.forall.systems: cache.forall.systems:5PmD7QO4MSF8YgyRZtkSGXRDo96H3bybIf2SsQh8ScI=
+  https://cache.manic.systems: cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s=
+  # https://cache.culew-rankine.ts.net/cache-1: cache-1:RcZktvtIEXmBcRCaE0SfZziL5OmR153UJHJXf5I+euA=
+  https://nix-community.cachix.org: nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
 
 registry:
   nixpkgs: github:nixos/nixpkgs/nixos-unstable
+  nix-fast-build: github:Mic92/nix-fast-build
 
 dependencies:
   - nix
   - cachix
-  - nix-fast-build
-
-caches:
-  https://cache.nixos.org: "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-  https://nix-community.cachix.org: "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-  https://machines.cachix.org: "machines.cachix.org-1:imnXlKFUc4Iaedv6469v6TO37ruiNh6OfJN4le5bqdE="
-  https://cache.forall.systems: "cache.forall.systems:5PmD7QO4MSF8YgyRZtkSGXRDo96H3bybIf2SsQh8ScI="
-
+  - nix-fast-build#nix-fast-build
+  - "github:celler-cache/celler#celler"
+services:
+  tailscale:
+    enable: true
+    extraSetFlags:
+      - "--operator=spindle-workflow"
 steps:
-  - name: "Check flake"
+  - name: "Tailscale check"
     command: |
-      nix flake check \
-      --option extra-experimental-features "pipe-operators"
+      tailscale up --client-id=$CLIENT_ID --id-token=$TANGLED_ID_TOKEN --advertise-tags=tag:ci
+      tailscale ping --until-direct=false cache.curlew-rankine.ts.net
+  # - name: "Check flake"
+  #   command: |
+  #     nix flake check \
+  #     --option extra-experimental-features "pipe-operators"
+  - name: Set up nix-fast-build
+    command: |
+      celler login elysium https://cache.curlew-rankine.ts.net
+      nix-fast-build \
+        --flake "github:Mic92/nix-fast-build#packages.x86_64-linux.default" \
+        --flake "github:celler-cache/celler#packages.x86_64-linux.default" \
+        --skip-cached \
+        --celler-cache elysium:cache-1 \
+        --push-build-closure \
+        --option extra-experimental-features pipe-operators \
+        --option extra-substituters "https://cache.curlew-rankine.ts.net/cache-1" \
+        --option extra-trusted-public-keys "cache-1:RcZktvtIEXmBcRCaE0SfZziL5OmR153UJHJXf5I+euA="
+
+  - name: Build machines
+    command: |
+      # One evaluation for every host in the flake: --flake takes a single path,
+      # so point it at nixosConfigurations and let --select turn each
+      # configuration into its toplevel derivation before nix-eval-jobs
+      # traverses them.
+      nix-fast-build \
+        --flake ".#nixosConfigurations" \
+        --select "cfgs: builtins.mapAttrs (_: c: c.config.system.build.toplevel) cfgs" \
+        --skip-cached \
+        --celler-cache elysium:cache-1 \
+        --push-build-closure \
+        --option extra-experimental-features pipe-operators \
+        --option extra-substituters "https://cache.curlew-rankine.ts.net/cache-1" \
+        --option extra-trusted-public-keys "cache-1:RcZktvtIEXmBcRCaE0SfZziL5OmR153UJHJXf5I+euA="
