@@ -77,6 +77,7 @@ _: {
           [ ! -d "$bad" ] || echo "Old data kept at $bad (delete when satisfied)"
         '';
       };
+      garage_endpoint = config.services.garage.settings.s3_api.public_endpoint;
     in
     {
       # 1. Declare Garage S3 credentials from your encrypted SOPS file
@@ -106,7 +107,7 @@ _: {
                   type = "s3";
                   bucket = "golink-backups";
                   path = "golink.db";
-                  endpoint = "https://garage.curlew-rankine.ts.net";
+                  endpoint = garage_endpoint;
                   region = "garage";
                   force-path-style = true;
                 }

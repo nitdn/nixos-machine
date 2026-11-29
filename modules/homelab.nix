@@ -22,6 +22,7 @@ in
       username = config.services.cellerd.user;
       domainName = "curlew-rankine.ts.net";
       hostname = "cache.${domainName}";
+      garage_endpoint = config.services.garage.settings.s3_api.public_endpoint;
     in
     {
       imports = [ inputs.celler.nixosModules.cellerd ];
@@ -42,7 +43,7 @@ in
             type = "s3";
             region = "garage";
             bucket = "celler";
-            endpoint = "https://garage.${domainName}";
+            endpoint = garage_endpoint;
           };
           garbage-collection.default-retention-period = "8 days";
 
