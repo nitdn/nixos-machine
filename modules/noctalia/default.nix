@@ -4,13 +4,9 @@
 
 {
   # inputs,
-  config,
   lib,
   ...
 }:
-let
-  inherit (config.flake) wrappers;
-in
 {
   flake.wrappers = {
     noctalia-v5 =
@@ -39,15 +35,11 @@ in
       };
 
     niri-pc =
-      { pkgs, config, ... }:
       let
-        noctaliaExe = lib.getExe' config.noctaliaPackage "noctalia";
+        noctaliaExe = "noctalia";
       in
       {
-        options.noctaliaPackage = lib.mkPackageOption pkgs "noctalia" { };
         config = {
-
-          noctaliaPackage = lib.mkDefault (wrappers.noctalia-v5.wrap { inherit pkgs; });
           extraSettings = [
             {
               include = [
@@ -59,10 +51,6 @@ in
           settings = {
             spawn-at-startup = [
               noctaliaExe
-              # [
-              #   "valent"
-              #   "--gapplication-service"
-              # ]
             ];
             binds."Mod+Space" = _: {
               props = {
