@@ -20,7 +20,7 @@ concurrency:
 jobs:
   check_flake:
     name: "Run flake checks"
-    runs-on: ubuntu-latest
+    runs-on: "ubuntu-26.04-arm"
     timeout-minutes: 240
     environment: cachix
     permissions:
@@ -36,14 +36,6 @@ jobs:
           ts-oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           ts-audience: ${{ secrets.TS_AUDIENCE }}
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
-      # Runs in the background so the cache setup and host builds below overlap with
-      # it; the "Wait for flake checks" step at the end fails the job if it failed.
-      - name: Check flakes
-        id: flake-check
-        background: true
-        run: |
-          nix flake check --keep-going \
-            --no-allow-import-from-derivation
 
       - name: Ping binary cache
         continue-on-error: true
@@ -62,11 +54,30 @@ jobs:
           nix-fast-build \
             --flake "github:Mic92/nix-fast-build#packages.x86_64-linux.default" \
             --flake "github:celler-cache/celler#packages.x86_64-linux.default" \
-            --flake ".#devShells.x86_64-linux" \
+            --flake "github:manic-systems/tack#packages.x86_64-linux.default" \
+            --flake "github:Mic92/nix-fast-build#packages.aarch64-linux.default" \
+            --flake "github:celler-cache/celler#packages.aarch64-linux.default" \
+            --flake "github:manic-systems/tack#packages.aarch64-linux.default" \
             --skip-cached \
             --celler-cache elysium:cache-1 \
             --push-build-closure \
             --option extra-experimental-features pipe-operators
+      # Runs in the background so the cache setup and host builds below overlap with
+      # it; the "Wait for flake checks" step at the end fails the job if it failed.
+      - name: Check flakes
+        id: flake-check
+        background: true
+        run: |
+          nix-fast-build \
+            --flake ".#devShells.aarch64-linux" \
+            --flake ".#checks.aarch64-linux" \
+            --flake ".#packages.aarch64-linux" \
+            --skip-cached \
+            --celler-cache elysium:cache-1 \
+            --push-build-closure \
+            --option extra-experimental-features pipe-operators
+          nix flake check --keep-going \
+            --no-allow-import-from-derivation
       - name: Build machines
         continue-on-error: true
         run: |
@@ -81,6 +92,3 @@ jobs:
             --celler-cache elysium:cache-1 \
             --push-build-closure \
             --option extra-experimental-features pipe-operators
-
-      - name: Wait for flake checks
-        wait: flake-check

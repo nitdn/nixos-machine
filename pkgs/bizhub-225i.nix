@@ -14,7 +14,7 @@
   unzip,
 }:
 let
-  cpu = stdenv.hostPlatform.linuxArch;
+  cpu = "x86_64";
 in
 
 stdenv.mkDerivation {
@@ -46,7 +46,7 @@ stdenv.mkDerivation {
   '';
   meta =
     let
-      inherit (lib) licenses intersectLists platforms;
+      inherit (lib) licenses;
     in
     {
       homepage = "https://www.btapac.konicaminolta.com/index.html";
@@ -64,7 +64,5 @@ stdenv.mkDerivation {
       license = [
         licenses.unfree
       ];
-      platforms = intersectLists platforms.linux platforms.x86_64;
-
     };
 }

@@ -10,3 +10,4 @@ paths:
     ignore:
       - 'unexpected key "background" for step to run shell command'
       - 'step must run script with "run" section or run action with "uses" section'
+      - 'label "ubuntu-26.04-arm" is unknown'

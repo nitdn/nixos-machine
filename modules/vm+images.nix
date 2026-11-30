@@ -35,19 +35,6 @@ let
   };
 in
 {
-  perSystem =
-    { system, ... }:
-    let
-      isoBootstrap = inputs.nixpkgs.lib.nixosSystem {
-        inherit system;
-        modules = [
-          nixosModules.iso
-        ];
-      };
-    in
-    {
-      packages.isoBootstrap = isoBootstrap.config.system.build.images.iso-installer;
-    };
   flake.modules.nixos = {
     iso = {
       image.modules.iso-installer.isoImage.squashfsCompression = "zstd -Xcompression-level 6";
