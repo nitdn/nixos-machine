@@ -62,6 +62,7 @@ jobs:
           nix-fast-build \
             --flake "github:Mic92/nix-fast-build#packages.x86_64-linux.default" \
             --flake "github:celler-cache/celler#packages.x86_64-linux.default" \
+            --flake ".#devShells.x86_64-linux" \
             --skip-cached \
             --celler-cache elysium:cache-1 \
             --push-build-closure \
