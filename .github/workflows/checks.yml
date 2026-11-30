@@ -42,7 +42,6 @@ jobs:
         run: |
           tailscale ping --peerapi disko-elysium
       - name: Set up nix-fast-build
-        continue-on-error: true
         env:
           # celler reads the token from this variable, so it stays out of the script text and command line.
           CELLER_TOKEN: ${{ secrets.CACHE_PUSH_TOKEN }}
@@ -52,32 +51,23 @@ jobs:
             github:celler-cache/celler#celler
           celler login elysium https://cache.curlew-rankine.ts.net
           nix-fast-build \
-            --flake "github:Mic92/nix-fast-build#packages.x86_64-linux.default" \
-            --flake "github:celler-cache/celler#packages.x86_64-linux.default" \
-            --flake "github:manic-systems/tack#packages.x86_64-linux.default" \
-            --flake "github:Mic92/nix-fast-build#packages.aarch64-linux.default" \
-            --flake "github:celler-cache/celler#packages.aarch64-linux.default" \
-            --flake "github:manic-systems/tack#packages.aarch64-linux.default" \
-            --skip-cached \
-            --celler-cache elysium:cache-1 \
-            --push-build-closure \
-            --option extra-experimental-features pipe-operators
-      # Runs in the background so the cache setup and host builds below overlap with
-      # it; the "Wait for flake checks" step at the end fails the job if it failed.
-      - name: Check flakes
-        id: flake-check
-        background: true
-        run: |
-          nix-fast-build \
+            --flake "github:Mic92/nix-fast-build#packages.x86_64-linux" \
+            --flake "github:celler-cache/celler#packages.x86_64-linux" \
+            --flake "github:manic-systems/tack#packages.x86_64-linux" \
+            --flake ".#devShells.x86_64-linux" \
+            --flake ".#checks.x86_64-linux" \
+            --flake ".#packages.x86_64-linux" \
+            --flake "github:Mic92/nix-fast-build#packages.aarch64-linux" \
+            --flake "github:celler-cache/celler#packages.aarch64-linux" \
+            --flake "github:manic-systems/tack#packages.aarch64-linux" \
             --flake ".#devShells.aarch64-linux" \
             --flake ".#checks.aarch64-linux" \
             --flake ".#packages.aarch64-linux" \
             --skip-cached \
             --celler-cache elysium:cache-1 \
             --push-build-closure \
-            --option extra-experimental-features pipe-operators
-          nix flake check --keep-going \
-            --no-allow-import-from-derivation
+            --option extra-experimental-features pipe-operators \
+            --option allow-import-from-derivation false
       - name: Build machines
         continue-on-error: true
         run: |
