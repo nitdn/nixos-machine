@@ -37,7 +37,7 @@ _: {
       config.services.tsidp = {
         enable = true;
         # OIDC providers tend to use their internal resolvers
-        settings.enableFunnel = true;
+        # settings.enableFunnel = true;
 
       };
     };
