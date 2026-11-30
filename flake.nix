@@ -4,17 +4,29 @@
 
 {
   description = "A variety of machines powered by NixOS™";
+  inputs = {
+    empty = {
+      url = "file:///dev/null";
+      flake = false;
+    };
+    nixpkgs.follows = "empty";
+  };
+
   outputs =
     { self, ... }@args:
     let
-      inputs' = (import ./.tack) { overrides = args.tackOverrides or { }; };
-      # By design the original inputs is empty,
-      # we can however build another inputs from self
-      inputs = inputs' // {
-        self = self // {
-          inherit inputs;
-        };
+      inputs' = (import ./.tack) {
+        overrides = args.tackOverrides or { };
+        flakeInputs = args;
       };
+      inputs =
+        args
+        // inputs'
+        // {
+          self = self // {
+            inherit inputs;
+          };
+        };
 
     in
     inputs.flake-parts.lib.mkFlake
