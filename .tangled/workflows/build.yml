@@ -15,7 +15,7 @@ audience: api.tailscale.com/Tbe2bvkvBR21CNTRL-kL2mQ3N18n11CNTRL
 substituters:
   https://cache.forall.systems: cache.forall.systems:5PmD7QO4MSF8YgyRZtkSGXRDo96H3bybIf2SsQh8ScI=
   https://cache.manic.systems: cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s=
-  # https://cache.culew-rankine.ts.net/cache-1: cache-1:RcZktvtIEXmBcRCaE0SfZziL5OmR153UJHJXf5I+euA=
+  https://cache.culew-rankine.ts.net/cache-1: cache-1:RcZktvtIEXmBcRCaE0SfZziL5OmR153UJHJXf5I+euA=
   https://nix-community.cachix.org: nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
 
 registry:
@@ -50,9 +50,7 @@ steps:
         --skip-cached \
         --celler-cache elysium:cache-1 \
         --push-build-closure \
-        --option extra-experimental-features pipe-operators \
-        --option extra-substituters "https://cache.curlew-rankine.ts.net/cache-1" \
-        --option extra-trusted-public-keys "cache-1:RcZktvtIEXmBcRCaE0SfZziL5OmR153UJHJXf5I+euA="
+        --option extra-experimental-features pipe-operators
 
   - name: Build machines
     command: |
@@ -66,6 +64,4 @@ steps:
         --skip-cached \
         --celler-cache elysium:cache-1 \
         --push-build-closure \
-        --option extra-experimental-features pipe-operators \
-        --option extra-substituters "https://cache.curlew-rankine.ts.net/cache-1" \
-        --option extra-trusted-public-keys "cache-1:RcZktvtIEXmBcRCaE0SfZziL5OmR153UJHJXf5I+euA="
+        --option extra-experimental-features pipe-operators
