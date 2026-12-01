@@ -49,6 +49,11 @@ jobs:
             github:Mic92/nix-fast-build#nix-fast-build \
             github:celler-cache/celler#celler
           celler login elysium https://cache.curlew-rankine.ts.net
+          # Fetch the flake inputs once, in a single process, and cache them in celler so
+          # later runs substitute them instead of downloading and unpacking from GitHub.
+          nix flake archive --json . \
+            | jq -r '.inputs | .. | .path? // empty' | sort -u \
+            | xargs celler push elysium:cache-1
           nix-fast-build \
             --flake "github:Mic92/nix-fast-build#packages.x86_64-linux" \
             --flake "github:celler-cache/celler#packages.x86_64-linux" \

@@ -9,6 +9,7 @@
     "helium-browser": "github:schembriaiden/helium-browser-nix-flake",
     "inshellah": "github:manic-systems/inshellah/",
     "microvm": "github:microvm-nix/microvm.nix",
+    "nix-fast-build": "github:Mic92/nix-fast-build",
     "nix-flatpak": "github:gmodena/nix-flatpak/?ref=latest",
     "nix-index-database": "github:nix-community/nix-index-database",
     "nixpkgs": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst",
@@ -134,6 +135,15 @@
     "rev": "430a46d03ef15f1b8b715fafa85f21847960b783",
     "narHash": "sha256-mruPu1cqOVBxPiRwrh6r1tnX1OAzMggy+rDk6YuqhK8=",
     "lastModified": 1795298370,
+    "public": true
+  },
+  "nix-fast-build": {
+    "type": "github",
+    "owner": "Mic92",
+    "repo": "nix-fast-build",
+    "rev": "c2a475c4a62893680331a8dfbbb26a4a8c12d602",
+    "narHash": "sha256-vBgaGH1aQ31coVD4gqu32tyNkFwylBmB5RI/kkZMS8s=",
+    "lastModified": 1796123178,
     "public": true
   },
   "nix-flatpak": {
