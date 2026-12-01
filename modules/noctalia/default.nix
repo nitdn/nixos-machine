@@ -74,6 +74,16 @@
                 "control-center"
               ];
             };
+            binds."Mod+A" = _: {
+              props = {
+                hotkey-overlay-title = "Noctalia annotate";
+              };
+              content.spawn = [
+                noctaliaExe
+                "msg"
+                "annotate"
+              ];
+            };
             binds."Mod+Delete" = _: {
               props = {
                 hotkey-overlay-title = "Toggle logout menu";
@@ -109,11 +119,6 @@
       };
   };
 
-  flake.modules.nixos.msi-colgate = _: {
-    wrappers.noctalia-v5.settings = {
-      plugin_settings."alexander/screen-toolkit".record-codec = lib.mkForce "hevc";
-    };
-  };
   flake.modules.nixos.lightMode = _: {
     wrappers.noctalia-v5.settings = {
       theme.mode = lib.mkForce "light";

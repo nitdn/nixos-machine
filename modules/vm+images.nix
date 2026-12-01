@@ -10,7 +10,6 @@
 }:
 
 let
-  nixosModules = config.flake.modules.nixos;
   vm = _: {
     virtualisation = {
       cores = 4;
