@@ -12,9 +12,6 @@ inputs:
   ts-audience:
     description: "Tailscale OIDC audience"
     required: true
-  cachix-auth-token:
-    description: "Cachix auth token"
-    required: true
 
 runs:
   using: composite
@@ -39,10 +36,6 @@ runs:
           keep-env-derivations = true
 
           keep-outputs = true
-
-          download-buffer-size = 20971520
-
-          http-connections = 0
 
           fallback = true
 
