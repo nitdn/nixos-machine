@@ -1,0 +1,105 @@
+# SPDX-FileCopyrightText: 2026 Nitesh Kumar Debnath <nitkdnath@gmail.com>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: "Runner sandbox conformance"
+
+on:
+  push:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1"
+
+# Each boundary is its own step, so the UI shows exactly which one broke. A failing
+# step does not stop the others (if: always()). "Known gap" steps never fail; they
+# raise a warning for boundaries we know are shared with the host today.
+jobs:
+  conformance:
+    name: "Sandbox conformance"
+    runs-on: "nixos"
+    timeout-minutes: 15
+    steps:
+      - name: Job is not uid 0
+        run: test "$(id -u)" -ne 0
+
+      - name: Container root maps to an unprivileged host uid
+        if: always()
+        run: awk '$1==0 && $2!=0 {f=1} END{exit !f}' /proc/self/uid_map
+
+      - name: Job has no effective capabilities
+        if: always()
+        run: grep -Eq '^CapEff:[[:space:]]+0+$' /proc/self/status
+
+      - name: nix-daemon treats the runner as untrusted
+        if: always()
+        run: nix store info --json | jq -e '.trusted != 1'
+
+      - name: /nix/store is read-only
+        if: always()
+        run: "! touch /nix/store/.conformance"
+
+      - name: /nix/var/nix/db is read-only
+        if: always()
+        run: "! touch /nix/var/nix/db/.conformance"
+
+      - name: Runner tokens are unreadable
+        if: always()
+        run: |
+          for f in forgejo-runner-token codeberg-runner-token; do
+            if [ -r "/run/credentials/@system/$f" ]; then echo "readable: $f"; exit 1; fi
+          done
+
+      - name: Nix builds have no network, no host paths, and are not root
+        if: always()
+        env:
+          PROBE: |
+            if (exec 3<>/dev/tcp/1.1.1.1/443) 2>/dev/null; then echo "network reachable"; exit 1; fi
+            for p in /home /run/credentials /var/lib/forgejo-runner /etc/ssh; do
+              if [ -e "$p" ]; then echo "visible: $p"; exit 1; fi
+            done
+            if [ "$(id -u)" = 0 ]; then echo "builder is root"; exit 1; fi
+            echo ok > "$out"
+        run: |
+          bashbin=$(readlink -f "$(command -v bash)")
+          export BASH_STORE=${bashbin%/bin/bash}
+          # The ${...} below is Nix string interpolation, not shell, so single quotes are intended.
+          # shellcheck disable=SC2016
+          nix build --impure --no-link --expr '
+            let sp = builtins.storePath (builtins.getEnv "BASH_STORE"); in
+            derivation {
+              name = "sandbox-probe-${builtins.toString builtins.currentTime}";
+              system = builtins.currentSystem;
+              builder = "${sp}/bin/bash";
+              args = [ "-c" (builtins.getEnv "PROBE") ];
+            }'
+
+      - name: Host services are unreachable from jobs
+        if: always()
+        run: |
+          # Host veth address (hostAddress in forgejo.nix) and the host's tailnet address.
+          host_veth=192.168.100.10
+          reach() { timeout 3 bash -c "exec 3<>/dev/tcp/$1/$2" 2>/dev/null; }
+          # Control: resolve and reach the host the way jobs do. This also gives us the
+          # host's tailnet address, and proves the denials below are not just a dead network.
+          host_tailnet=$(curl -4 -s -o /dev/null --max-time 5 -w '%{remote_ip}' https://git.curlew-rankine.ts.net)
+          if [ -z "$host_tailnet" ]; then echo "control failed: cannot reach git.curlew-rankine.ts.net"; exit 1; fi
+          echo "host tailnet address: $host_tailnet"
+          bad=0
+          for h in 127.0.0.1 "$host_veth" "$host_tailnet"; do
+            for p in 22 3000 3900 3901 5380 5432 8080 8090; do
+              if reach "$h" "$p"; then echo "reachable: $h:$p"; bad=1; fi
+            done
+          done
+          exit $bad
+
+      - name: "Known gap: stale celler login from an earlier job"
+        if: always()
+        run: |
+          cfg="${XDG_CONFIG_HOME:-$HOME/.config}/celler/config.toml"
+          [ ! -e "$cfg" ] || echo "::warning::$cfg exists; state persists between jobs"
+
+      - name: "Known gap: HOME persists between jobs"
+        if: always()
+        run: |
+          c="$HOME/.conformance-canary"
+          [ ! -e "$c" ] || echo "::warning::HOME kept state from an earlier job ($(cat "$c"))"
+          date > "$c"

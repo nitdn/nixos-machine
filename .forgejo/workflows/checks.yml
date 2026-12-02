@@ -7,10 +7,6 @@ on:
   push:
   workflow_dispatch:
 
-# Least privilege by default.
-permissions:
-  contents: read
-
 # A newer push to the same ref supersedes the older run, so pushes don't pile up
 # duplicate runs. Runs on the default branch are never cancelled midway.
 concurrency:

@@ -32,6 +32,12 @@ in
       #
       sops.secrets.celler-env = { };
 
+      #cant have a tcp api oof
+      services.caddy.globalConfig = ''
+        admin unix//run/caddy/admin.sock
+      '';
+      systemd.services.caddy.serviceConfig.RuntimeDirectory = "caddy";
+
       services.cellerd = {
         enable = true;
         environmentFile = config.sops.secrets.celler-env.path;
