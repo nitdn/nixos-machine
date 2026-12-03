@@ -22,6 +22,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # Keep the celler login out of the runner's persistent HOME: the runner
+      # deletes its per-job temp directory when the job ends, so the push token
+      # does not outlive the job.
+      - name: Keep celler config in the job temp dir
+        run: echo "XDG_CONFIG_HOME=$RUNNER_TEMP/config" >> "$GITHUB_ENV"
       - name: Check flakes
         env:
           # celler reads the token from this variable, so it stays out of the script text and command line.

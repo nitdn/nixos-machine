@@ -86,16 +86,20 @@ jobs:
           bad=0
           for h in 127.0.0.1 "$host_veth" "$host_tailnet"; do
             for p in 22 3000 3900 3901 5380 5432 8080 8090; do
+              # git-over-ssh is published on the Forgejo service address on purpose.
+              if [ "$h" = "$host_tailnet" ] && [ "$p" = 22 ]; then continue; fi
               if reach "$h" "$p"; then echo "reachable: $h:$p"; bad=1; fi
             done
           done
           exit $bad
 
-      - name: "Known gap: stale celler login from an earlier job"
+      - name: No celler login left behind by earlier jobs
         if: always()
         run: |
-          cfg="${XDG_CONFIG_HOME:-$HOME/.config}/celler/config.toml"
-          [ ! -e "$cfg" ] || echo "::warning::$cfg exists; state persists between jobs"
+          # A login in HOME, or any celler config surviving under the runner's act
+          # directory, means the push token outlived its job.
+          found=$(find "$HOME" -path '*/celler/config.toml' -not -path "$RUNNER_TEMP/*" 2>/dev/null)
+          [ -z "$found" ] || { echo "stale celler config: $found"; exit 1; }
 
       - name: "Known gap: HOME persists between jobs"
         if: always()
