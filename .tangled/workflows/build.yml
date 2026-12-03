@@ -33,6 +33,11 @@ services:
     extraSetFlags:
       - "--operator=spindle-workflow"
 steps:
+  - name: "Show resources"
+    command: |
+      nproc
+      free -h
+      cat /proc/swaps
   - name: "Tailscale check"
     command: |
       tailscale up --client-id=$CLIENT_ID --id-token=$TANGLED_ID_TOKEN --advertise-tags=tag:ci
@@ -41,18 +46,9 @@ steps:
   #   command: |
   #     nix flake check \
   #     --option extra-experimental-features "pipe-operators"
-  - name: Set up nix-fast-build
+  - name: Log in to cache
     command: |
       celler login elysium https://cache.curlew-rankine.ts.net
-      nix-fast-build \
-        --flake "github:Mic92/nix-fast-build#packages.x86_64-linux.default" \
-        --flake "github:celler-cache/celler#packages.x86_64-linux.default" \
-        --skip-cached \
-        --celler-cache elysium:cache-1 \
-        --push-build-closure \
-        --option extra-experimental-features pipe-operators \
-        --option extra-substituters "https://cache.curlew-rankine.ts.net/cache-1" \
-        --option extra-trusted-public-keys "cache-1:RcZktvtIEXmBcRCaE0SfZziL5OmR153UJHJXf5I+euA="
 
   - name: Build machines
     command: |
@@ -60,12 +56,34 @@ steps:
       # so point it at nixosConfigurations and let --select turn each
       # configuration into its toplevel derivation before nix-eval-jobs
       # traverses them.
+      # A single eval worker with all RAM except 768 MiB for the rest of the VM.
+      # nix-eval-jobs kills any evaluation that exceeds this budget.
+      mem=$(awk '/MemTotal/ {print int($2 / 1024)}' /proc/meminfo)
+      per_worker=$(( mem - 768 ))
+      echo "RAM ${mem} MiB: eval budget ${per_worker} MiB"
+      # Report free memory and disk every 5s, so the end of the log shows
+      # which one ran out.
+      usage() {
+        echo "USAGE ram-free=$(awk '/MemAvailable/ {print int($2 / 1024)}' /proc/meminfo)MiB" \
+          "store-free=$(df -Ph /nix/store | awk 'NR==2 {print $4}')" \
+          "tmp-free=$(df -Ph /tmp | awk 'NR==2 {print $4}')"
+      }
+      ( while sleep 5; do usage; done ) &
+      monitor=$!
+      status=0
       nix-fast-build \
         --flake ".#nixosConfigurations" \
         --select "cfgs: builtins.mapAttrs (_: c: c.config.system.build.toplevel) cfgs" \
         --skip-cached \
+        --eval-workers 1 \
+        --eval-max-memory-size "$per_worker" \
+        --max-jobs 1 \
         --celler-cache elysium:cache-1 \
         --push-build-closure \
         --option extra-experimental-features pipe-operators \
         --option extra-substituters "https://cache.curlew-rankine.ts.net/cache-1" \
-        --option extra-trusted-public-keys "cache-1:RcZktvtIEXmBcRCaE0SfZziL5OmR153UJHJXf5I+euA="
+        --option extra-trusted-public-keys "cache-1:RcZktvtIEXmBcRCaE0SfZziL5OmR153UJHJXf5I+euA=" || status=$?
+      kill "$monitor"
+      echo "nix-fast-build exit status: $status"
+      usage
+      exit "$status"
