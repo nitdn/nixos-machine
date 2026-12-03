@@ -19,7 +19,6 @@
       config = {
         extraSettings = [
           { include = ./default_config.kdl; }
-          { include = ./window-rules.kdl; }
         ];
         settings = {
           spawn-at-startup = [

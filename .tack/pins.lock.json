@@ -115,9 +115,9 @@
     "type": "github",
     "owner": "schembriaiden",
     "repo": "helium-browser-nix-flake",
-    "rev": "4c3bc1540f3b8974194d95809b235af6ff540bfd",
-    "narHash": "sha256-cdBdte2louIvdYwL0VC+vDIcvOmC3GqbhcRYLMZcras=",
-    "lastModified": 1796289682,
+    "rev": "449c7ce94f72f551faa9ed7f6ccb350a8f4d1487",
+    "narHash": "sha256-8OFGhv2FutUkm6BW6wRx2fhWtjWC+lJg+8kcTXGXJwk=",
+    "lastModified": 1795765376,
     "public": true
   },
   "inshellah": {
@@ -183,9 +183,9 @@
     "type": "github",
     "owner": "Mic92",
     "repo": "sops-nix",
-    "rev": "d797e27c9d03344ffafabb8552549441517b04df",
-    "narHash": "sha256-iTiR9jR4eQz71CPCpaVSbSRzKqRfwcEDDriQ+GNHLio=",
-    "lastModified": 1796303628,
+    "rev": "3ff784e2712f4eb94d8f4525710008c73e050f2d",
+    "narHash": "sha256-RQIgMGGJek6BsiLIS4ahsLx2agij1PQExO9lx7Fd76M=",
+    "lastModified": 1796279534,
     "public": true
   },
   "steam-presence": {

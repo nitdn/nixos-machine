@@ -92,24 +92,35 @@ let
   };
   firefox-wrapper =
     pkgs:
-    pkgs.wrapFirefox
-      (inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.beta-unwrapped.override {
-        inherit extraPolicies;
-      })
-      {
-        icon = "zen-browser";
-      };
+    (inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.beta.override {
+      inherit extraPolicies;
+    });
 
 in
 {
   perSystem = { pkgs, ... }: {
     packages.zen-wrapped = firefox-wrapper pkgs;
+    packages.librewolf-pc = pkgs.librewolf.override {
+      inherit extraPolicies;
+    };
   };
   flake.modules.nixos.pc =
     { pkgs, config, ... }:
+    let
+
+      nativeMessagingHosts = [
+        config.wrappers.noctalia-v5.wrapper
+        pkgs.keepassxc
+      ];
+    in
     {
       environment.systemPackages = [
-        (firefox-wrapper pkgs)
+        ((firefox-wrapper pkgs).override {
+          inherit nativeMessagingHosts;
+        })
+        (pkgs.librewolf.override {
+          inherit extraPolicies nativeMessagingHosts;
+        })
         inputs.helium-browser.packages.${config.nixpkgs.hostPlatform.system}.default
       ];
     };
