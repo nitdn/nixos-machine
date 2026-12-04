@@ -17,8 +17,7 @@
     "steam-presence": "github:JustTemmie/steam-presence",
     "tack": "github:manic-systems/tack",
     "treefmt-nix": "github:numtide/treefmt-nix",
-    "wrappers": "github:nix-community/nix-wrapper-modules",
-    "zen-browser": "github:0xc000022070/zen-browser-flake"
+    "wrappers": "github:nix-community/nix-wrapper-modules"
   },
   "affinity-nix": {
     "type": "github",
@@ -221,15 +220,6 @@
     "rev": "435c4e34a9408a7d07dc9704f92ebea82b17862f",
     "narHash": "sha256-pXv3E8ei4Hsd1l3NottmyyRiLNwCrBXjzN39jmhu2Ms=",
     "lastModified": 1796137493,
-    "public": true
-  },
-  "zen-browser": {
-    "type": "github",
-    "owner": "0xc000022070",
-    "repo": "zen-browser-flake",
-    "rev": "bcbb543bca0470d9da9125d5626d7a67be4a928a",
-    "narHash": "sha256-FBoohwWijCJxc6tnkBSs6j0jBmDaKogwC/FJ8mLe5ME=",
-    "lastModified": 1796272708,
     "public": true
   }
 }

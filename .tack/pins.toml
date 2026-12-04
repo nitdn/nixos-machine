@@ -76,9 +76,6 @@ url = "github:numtide/treefmt-nix"
 [inputs.wrappers]
 url = "github:nix-community/nix-wrapper-modules"
 
-[inputs.zen-browser]
-url = "github:0xc000022070/zen-browser-flake"
-
 [inputs.tack]
 url = "gh:manic-systems/tack"
 

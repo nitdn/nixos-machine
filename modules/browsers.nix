@@ -90,16 +90,10 @@ let
       ];
     };
   };
-  firefox-wrapper =
-    pkgs:
-    (inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.beta.override {
-      inherit extraPolicies;
-    });
 
 in
 {
   perSystem = { pkgs, ... }: {
-    packages.zen-wrapped = firefox-wrapper pkgs;
     packages.librewolf-pc = pkgs.librewolf.override {
       inherit extraPolicies;
     };
@@ -115,9 +109,6 @@ in
     in
     {
       environment.systemPackages = [
-        ((firefox-wrapper pkgs).override {
-          inherit nativeMessagingHosts;
-        })
         (pkgs.librewolf.override {
           inherit extraPolicies nativeMessagingHosts;
         })
