@@ -45,17 +45,20 @@ let
     ExtensionSettings = builtins.listToAttrs extensions;
 
     ClearOnShutdown.Exceptions = [
-      "https://google.com"
-      "https://youtube.com"
-      "https://github.com"
-      "https://tailscale.com"
-      "https://web.whatsapp.com"
+      "http://10.0.0.1"
+      "http://10.1.0.1"
+      "http://10.1.0.2"
+      "https://claude.ai" # ironic
       "https://cloudflare.com"
       "https://codeberg.org"
       "https://curlew-rankine.ts.net"
-      "https://curlew-rankine.ts.net"
       "https://duckduckgo.com"
-      "https://claude.ai" # ironic
+      "https://github.com"
+      "https://google.com"
+      "https://tailscale.com"
+      "https://tangled.org"
+      "https://web.whatsapp.com"
+      "https://youtube.com"
     ];
 
     SearchEngines = {

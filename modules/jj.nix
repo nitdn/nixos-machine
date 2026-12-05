@@ -12,7 +12,9 @@ _: {
         signing = {
           behavior = "own";
           backend = "ssh";
-          key = "~/.ssh/id_ed25519.pub";
+          # oh god curves are giga cooked
+          # key = "~/.ssh/id_ed25519.pub";
+          key = "~/.ssh/id_rsa.pub";
         };
         revsets = {
           bookmark-advance-from = "heads(::to & bookmarks())";

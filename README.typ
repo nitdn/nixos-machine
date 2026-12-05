@@ -11,43 +11,19 @@ So I have around $3$ machines and they are as follows:
 
 + / tjmaxxer: My gaming beast. It hits $T_j$Max in no time.
     - No relation to TJ Maxx stores
-    - Uses systemd-repart (brokey) for partitioning
     - Uses systemd-homed (brokey) for users
 
 + / disko-elysium: Very old very bad laptop.
-    - Uses disko for partitioning
-      - Will not do that anymore disko is kinda mid lol
-    - It plays Team Fortress 2 now
+    - It is straight up my homelab now
 
 + / msi-colgate: Got this built in a shop
     - Probably got fleeced
     - How will I ever acquire more DDR4 ram
     - It is my workhorse
 
-+ / vps01: This *was* a very cheap VPS I rented for a year because paying for
-    Adguard is stupid. It is actually like 4x as costly as Adguard.
-    - *Ran* a lot of tools like:
-      + Dolibarr
-      + Blocky
-      + Paperless-NG
-      + Searx-NG
-      + An entire glue DNS server
-    - Also used disko for partitioning
-      - And facter for hardware discovery
-        - but now everything uses facter because I hate my life
-
 There are also a few packages, I will put them here:
 + / bizhub-225i-ppds: Classic printer stuff, only packages for two distros
     so we just extract the binaries and autopatch them.
-
-+ / epson-l3212: So for some reason, Epson didn't put them on foomatic yet.
-    I tried another model that did exist on foomatic, but the print quality
-    is bad.
-    - Fortunately this one is a 'src-build' package so nixpkgs can actually
-      build it directly. However theres a bit of copying files around which
-      I couldn't figure out myself so I just stole a similar foomatic package.
-    - / Why didn't you just override that package?: Seemed like too much work, a
-        lot of fields changed
 
 There's also a slightly bizarre devShell that consists solely of stuff I need to
 set up the `$EDITOR`, and some scripts.

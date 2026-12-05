@@ -1,3 +1,4 @@
+
 # SPDX-FileCopyrightText: 2026 Nitesh Kumar Debnath <nitkdnath@gmail.com>
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
@@ -27,6 +28,14 @@ dependencies:
   - cachix
   - nix-fast-build#nix-fast-build
   - "github:celler-cache/celler#celler"
+
+# Carry Nix's download and evaluation caches over between runs. Built store
+# paths are not included; those go to the binary cache.
+cache:
+  - key: nix-user-cache
+    paths:
+      - .ci-cache
+
 services:
   tailscale:
     enable: true
@@ -71,6 +80,8 @@ steps:
       ( while sleep 5; do usage; done ) &
       monitor=$!
       status=0
+      # Keep Nix's cache inside the checkout so the `caches` entry picks it up.
+      export XDG_CACHE_HOME="$PWD/.ci-cache"
       nix-fast-build \
         --flake ".#nixosConfigurations" \
         --select "cfgs: builtins.mapAttrs (_: c: c.config.system.build.toplevel) cfgs" \
