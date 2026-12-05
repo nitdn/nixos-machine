@@ -45,7 +45,7 @@ in
               ($env.config.hooks.env_change.PWD? | default []) ++ [
                   {
                       condition: {|before, after| ($after | path join "scripts" "mod.nu" | path exists) }
-                      code: 'overlay use ./scripts'
+                      code: 'overlay use --reload ./scripts/'
                   }
                   {
                       condition: {|before, after|
@@ -55,7 +55,7 @@ in
                               and not ($after | path join "scripts" "mod.nu" | path exists)
                           )
                       }
-                      code: 'try { overlay hide --keep-env [PWD] scripts }'
+                      code: 'overlay hide --keep-env [ PWD ] scripts'
                   }
               ]
           )
