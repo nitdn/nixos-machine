@@ -5,6 +5,7 @@
 let
   nixCore = _: {
     nix.optimise.automatic = true;
+    nix.settings.accept-flake-config = false;
     nix.settings.experimental-features = [
       "nix-command"
       "flakes"

@@ -32,10 +32,6 @@ let
     # ...
   ];
   extraPolicies = {
-    DNSOverHTTPS = {
-      Enabled = false;
-      ProviderURL = "https://jmfa1wa82x.cloudflare-gateway.com/dns-query";
-    };
     DisableTelemetry = true;
 
     Preferences =
@@ -47,6 +43,20 @@ let
         }
       );
     ExtensionSettings = builtins.listToAttrs extensions;
+
+    ClearOnShutdown.Exceptions = [
+      "https://google.com"
+      "https://youtube.com"
+      "https://github.com"
+      "https://tailscale.com"
+      "https://web.whatsapp.com"
+      "https://cloudflare.com"
+      "https://codeberg.org"
+      "https://curlew-rankine.ts.net"
+      "https://curlew-rankine.ts.net"
+      "https://duckduckgo.com"
+      "https://claude.ai" # ironic
+    ];
 
     SearchEngines = {
       Default = "ddg";
