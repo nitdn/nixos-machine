@@ -55,6 +55,7 @@ let
       "https://duckduckgo.com"
       "https://github.com"
       "https://google.com"
+      "https://nixos.org"
       "https://tailscale.com"
       "https://tangled.org"
       "https://web.whatsapp.com"

@@ -28,9 +28,11 @@
         # qt6
         pkgs.kdePackages.breeze-icons
 
+        pkgs.kdePackages.kio
+        pkgs.kdePackages.plasma-integration
+        pkgs.kdePackages.systemsettings
         pkgs.kdePackages.plasma-integration
         pkgs.kdePackages.flatpak-kcm
-        pkgs.kdePackages.plasma-settings
       ];
     };
 }

@@ -10,7 +10,9 @@ in
   flake.modules.nixos.pc =
     { pkgs, ... }:
     {
-      environment.systemPackages = [ pkgs.keepassxc ];
+      environment.systemPackages = [
+        pkgs.keepassxc
+      ];
       systemd.packages = [ pkgs.syncthing ];
       systemd.user.services.syncthing = {
         after = [ "network.target" ];

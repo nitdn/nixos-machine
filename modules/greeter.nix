@@ -2,10 +2,20 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-_: {
+{ config, ... }:
+let
+  inherit (config.meta) username;
+in
+{
   flake.modules.nixos = {
     pc = _: {
-      services.displayManager.plasma-login-manager.enable = true;
+      # services.displayManager.plasma-login-manager.enable = true;
+      services.displayManager.noctalia-greeter = {
+        enable = true;
+        settings = {
+          user.default = username;
+        };
+      };
       services.userdbd.silenceHighSystemUsers = true;
     };
 
