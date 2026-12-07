@@ -47,9 +47,9 @@
     "type": "github",
     "owner": "celler-cache",
     "repo": "celler",
-    "rev": "590c6bca864a5614dd8b94a0b8862eeefb9d3a77",
-    "narHash": "sha256-G2L8usGIrwlTnVhZZ51hADsHtfjyYsEGgjP7FdV8Z0E=",
-    "lastModified": 1794261439,
+    "rev": "7bbfe618217e79387fffebd64dea9c94d5f0c325",
+    "narHash": "sha256-gqEbtUCJyjqrZ4qT1bJqyXS5d5vcgKeGJPlyAi6xSlM=",
+    "lastModified": 1796629661,
     "public": true
   },
   "crane": {
@@ -158,9 +158,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-index-database",
-    "rev": "dc814325a5da6712f1eaa5f99cfa5f9ce4aa3cb5",
-    "narHash": "sha256-Qe8pt4CGwko+PM9q69RPUXo2SzxUH7IRA0hUMj6rzn4=",
-    "lastModified": 1796022594,
+    "rev": "8b44a868d76dad6f757029e918541b3803a3539d",
+    "narHash": "sha256-HD+gzu9E9NDrh3T5CaZiCwP5JRKhu3PpNLgGcw9EtDk=",
+    "lastModified": 1796554698,
     "public": true
   },
   "nixpkgs": {
@@ -182,9 +182,9 @@
     "type": "github",
     "owner": "Mic92",
     "repo": "sops-nix",
-    "rev": "d797e27c9d03344ffafabb8552549441517b04df",
-    "narHash": "sha256-iTiR9jR4eQz71CPCpaVSbSRzKqRfwcEDDriQ+GNHLio=",
-    "lastModified": 1796303628,
+    "rev": "c60841d57ffe90c58b845298e873b63cca15afdd",
+    "narHash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc=",
+    "lastModified": 1796436265,
     "public": true
   },
   "steam-presence": {
