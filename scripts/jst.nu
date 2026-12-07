@@ -58,7 +58,7 @@ export def trunk [revset: string = @- # The jj revset
 
   jj git push --deleted --remote flake-mirror
 
-  jj git push --deleted --remote main
+  jj git push --deleted --remote origin
 }
 
 # Create a snapshotted watcher
