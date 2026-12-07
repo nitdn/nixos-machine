@@ -26,7 +26,7 @@ export def ci [revset: string = @- # The jj revset
 
   jj git push -c ($revset) --remote flake-mirror
 
-  jj git push -c ($revset) --remote tngl-mirror
+  # jj git push -c ($revset) --remote tngl-mirror
 }
 
 @category  'Remote operations'
@@ -48,13 +48,13 @@ export def trunk [revset: string = @- # The jj revset
 ] {
   jj git push -r ($revset) --remote flake-mirror --bookmark main
 
-  jj git push -r ($revset) --remote tngl-mirror --bookmark main
+  # jj git push -r ($revset) --remote tngl-mirror --bookmark main
 
   jj git push -r ($revset) --remote origin --bookmark main
 
   jj gf
 
-  jj git push --deleted --remote tngl-mirror
+  # jj git push --deleted --remote tngl-mirror
 
   jj git push --deleted --remote flake-mirror
 
