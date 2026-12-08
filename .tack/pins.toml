@@ -46,9 +46,6 @@ url = "github:mrshmllow/affinity-nix"
 [inputs.affinity-nix.follows]
 flake-parts = "flake-parts"
 
-[inputs.disko]
-url = "github:nix-community/disko"
-
 [inputs.flake-parts]
 url = "github:hercules-ci/flake-parts"
 

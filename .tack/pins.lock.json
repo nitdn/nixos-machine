@@ -4,7 +4,6 @@
     "bizhub-225i": "https://dl.konicaminolta.eu/en/?tx_kmdownloadproxy_downloadproxy[fileId]=4562fe1cc1a8e069fd2f57714fd11d89&tx_kmdownloadproxy_downloadproxy[documentId]=138755&tx_kmdownloadproxy_downloadproxy[system]=KonicaMinolta&tx_kmdownloadproxy_downloadproxy[language]=EN&type=1558521685",
     "cade": "github:manic-systems/cade/",
     "celler": "github:celler-cache/celler",
-    "disko": "github:nix-community/disko",
     "flake-parts": "github:hercules-ci/flake-parts",
     "helium-browser": "github:schembriaiden/helium-browser-nix-flake",
     "inshellah": "github:manic-systems/inshellah/",
@@ -47,9 +46,9 @@
     "type": "github",
     "owner": "celler-cache",
     "repo": "celler",
-    "rev": "7bbfe618217e79387fffebd64dea9c94d5f0c325",
-    "narHash": "sha256-gqEbtUCJyjqrZ4qT1bJqyXS5d5vcgKeGJPlyAi6xSlM=",
-    "lastModified": 1796629661,
+    "rev": "561cfc49dd218def6a3dee5e892ba39cb972bb0b",
+    "narHash": "sha256-qW1Fvyjns/gPMbLJPkLZXO8OAQrNcl4yxI98C8bDfeo=",
+    "lastModified": 1796637346,
     "public": true
   },
   "crane": {
@@ -67,15 +66,6 @@
     "rev": "d36eeed142f88b5a636f2e3856a53c61654cf29b",
     "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
     "lastModified": 1791244623
-  },
-  "disko": {
-    "type": "github",
-    "owner": "nix-community",
-    "repo": "disko",
-    "rev": "b4b178f363e2e301a6137d734414b1c0182690aa",
-    "narHash": "sha256-D95UsazXHYGv3cCKoiKAdkWttY+IewbtrCy1IB/b7rQ=",
-    "lastModified": 1796026689,
-    "public": true
   },
   "fenix": {
     "type": "github",
@@ -141,9 +131,9 @@
     "type": "github",
     "owner": "Mic92",
     "repo": "nix-fast-build",
-    "rev": "c2a475c4a62893680331a8dfbbb26a4a8c12d602",
-    "narHash": "sha256-vBgaGH1aQ31coVD4gqu32tyNkFwylBmB5RI/kkZMS8s=",
-    "lastModified": 1796123178,
+    "rev": "876d2c2a1f3bdbdd353d01c22890e6eeb981679a",
+    "narHash": "sha256-9AwROcLjpCUPNis8OWfrsHY8u/sj5A8jherzOIJ0NUs=",
+    "lastModified": 1796560342,
     "public": true
   },
   "nix-flatpak": {
@@ -199,18 +189,18 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "tack",
-    "rev": "c13fa67a332494eb085c39b284a0766383fd6064",
-    "narHash": "sha256-b4cnnIxID/tmXyRJsAecDzMNky9jHiXsN7rNgAJ8Vg0=",
-    "lastModified": 1796270030,
+    "rev": "ddeb38a19587b5054a16ded40305b8984896ba2b",
+    "narHash": "sha256-iadHF9f6yQJQZpzGoK+1jls+yaGDZ/Ob6rpDVsbbH7c=",
+    "lastModified": 1796673811,
     "public": true
   },
   "treefmt-nix": {
     "type": "github",
     "owner": "numtide",
     "repo": "treefmt-nix",
-    "rev": "6a8b297e5511e51b6da5b6c72de8ff85aba1dcaf",
-    "narHash": "sha256-E2C564piKu5af5zZVZh2xQjz/eH45Dj8o8xRGfzT5L0=",
-    "lastModified": 1796276933,
+    "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
+    "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
+    "lastModified": 1796678579,
     "public": true
   },
   "wrappers": {
