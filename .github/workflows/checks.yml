@@ -20,7 +20,7 @@ concurrency:
 jobs:
   check_flake:
     name: "Run flake checks"
-    runs-on: "ubuntu-26.04-arm"
+    runs-on: "ubuntu-26.04"
     timeout-minutes: 240
     environment: cachix
     permissions:
@@ -55,18 +55,13 @@ jobs:
             | jq -r '.inputs | .. | .path? // empty' | sort -u \
             | xargs celler push elysium:cache-1
           nix-fast-build \
-            --flake "github:Mic92/nix-fast-build#packages.x86_64-linux" \
-            --flake "github:celler-cache/celler#packages.x86_64-linux" \
-            --flake "github:manic-systems/tack#packages.x86_64-linux" \
-            --flake ".#devShells.x86_64-linux" \
-            --flake ".#checks.x86_64-linux" \
-            --flake ".#packages.x86_64-linux" \
-            --flake "github:Mic92/nix-fast-build#packages.aarch64-linux" \
-            --flake "github:celler-cache/celler#packages.aarch64-linux" \
-            --flake "github:manic-systems/tack#packages.aarch64-linux" \
-            --flake ".#devShells.aarch64-linux" \
-            --flake ".#checks.aarch64-linux" \
-            --flake ".#packages.aarch64-linux" \
+            --flake "github:Mic92/nix-fast-build#packages" \
+            --flake "github:celler-cache/celler#packages" \
+            --flake "github:manic-systems/tack#packages" \
+            --flake ".#devShells" \
+            --flake ".#checks" \
+            --flake ".#packages" \
+            --systems "x86_64-linux" \
             --skip-cached \
             --celler-cache elysium:cache-1 \
             --push-build-closure \
@@ -82,6 +77,7 @@ jobs:
           nix-fast-build \
             --flake ".#nixosConfigurations" \
             --select "cfgs: builtins.mapAttrs (_: c: c.config.system.build.toplevel) cfgs" \
+            --systems "x86_64-linux" \
             --skip-cached \
             --celler-cache elysium:cache-1 \
             --push-build-closure \
