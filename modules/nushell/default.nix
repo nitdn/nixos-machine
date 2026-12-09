@@ -67,9 +67,6 @@ in
         config,
         ...
       }:
-      let
-        cadePackage = inputs.cade.packages.${config.nixpkgs.hostPlatform.system}.default;
-      in
       {
         wrappers.nushell-pc = {
           enable = true;
@@ -78,8 +75,6 @@ in
         imports = [ inputs.cade.nixosModules.default ];
         programs.cade = {
           enable = true;
-          enableBashIntegration = false; # broken in stable
-          package = cadePackage;
         };
         environment.shells = [
           pkgs.stdenv.builder

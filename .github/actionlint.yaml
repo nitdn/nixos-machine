@@ -2,16 +2,7 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-# actionlint does not know GitHub's parallel-steps keywords (`background`, `wait`)
-# yet (https://github.com/rhysd/actionlint/pull/694). Remove these ignores once
-# a release supports them.
-paths:
-  .github/workflows/checks.yml:
-    ignore:
-      - 'unexpected key "background" for step to run shell command'
-      - 'step must run script with "run" section or run action with "uses" section'
-      - 'label "ubuntu-26.04-arm" is unknown'
 self-hosted-runner:
-  # Forgejo runner labels (see containers.forgejo-runner in forgejo.nix).
   labels:
     - nixos
+    - ubuntu-26.04

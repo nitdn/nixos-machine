@@ -155,10 +155,10 @@
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.937.dd3cfcafd316/nixexprs.tar.zst?lastModified=1796288735&rev=dd3cfcafd3168dacca0c76edcb40f60247041ade",
-    "rev": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
-    "narHash": "sha256-kTFKIqEYYC5XSV9vsMic8DpG/0cu+c0KPrglSt/AA0E=",
-    "lastModified": 1796288735
+    "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.1344.c8885d2a398f/nixexprs.tar.zst?lastModified=1796465000&rev=c8885d2a398f53541d10ffc942829889bb43c941",
+    "rev": "c8885d2a398f53541d10ffc942829889bb43c941",
+    "narHash": "sha256-hCvvJHIIXqLkWF3s8ea3wXsDV8QvGEtaSucBEtKTRHg=",
+    "lastModified": 1796465000
   },
   "rust-analyzer": {
     "type": "github",
@@ -181,9 +181,10 @@
     "type": "github",
     "owner": "JustTemmie",
     "repo": "steam-presence",
-    "rev": "079b70d01a0b3feab882fc5165269ae10beb23ac",
-    "narHash": "sha256-zerOvGSbC3E9yNRXq8qtYksIZFMDRNf6uvBWkDdaO+4=",
-    "lastModified": 1786128276
+    "rev": "700ad59c871b5db786b6bb8d7e8f1ab0a2e7da15",
+    "narHash": "sha256-fXAVjQWgQb5IVA1gz10I5iScNipvAgorVCG8yUH+6ik=",
+    "lastModified": 1796768921,
+    "public": true
   },
   "tack": {
     "type": "github",
@@ -207,9 +208,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-wrapper-modules",
-    "rev": "acb68df0aab906f1200454e76e7ee0d2447d071a",
-    "narHash": "sha256-rRhyS2CChFzN92stuexJ88aUs2oYT/7KVMqiwCQHZqM=",
-    "lastModified": 1796515603,
+    "rev": "04fdf55b4aaadff729e506ad4ead2809afb6ab96",
+    "narHash": "sha256-0prVQM1fEStnxrBCAERG3LbcqnL9bqAspq660bJvx48=",
+    "lastModified": 1796728926,
     "public": true
   }
 }

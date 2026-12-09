@@ -34,7 +34,6 @@ let
         pkgs.hunspellDicts.en-gb-large
         pkgs.zathura
         pkgs.mesa.opencl
-        pkgs.wineWow64Packages.stagingFull
         pkgs.krita
         pkgs.faugus-launcher
         pkgs.wpsoffice-cn
