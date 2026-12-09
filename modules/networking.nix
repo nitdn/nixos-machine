@@ -4,7 +4,7 @@
 
 {
   flake.modules.nixos.pc =
-    _:
+    { lib, ... }:
     let
       tls_auth_name = "jmfa1wa82x.cloudflare-gateway.com";
       v4_address = "172.64.36.1";
@@ -28,6 +28,19 @@
       # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
       # Enable networking
+      services.avahi = {
+        # ^^ Needed to allow samba to automatically register mDNS records (without the need for an `extraServiceFile`
+        nssmdns4 = true;
+        # ^^ Not one hundred percent sure if this is needed- if it aint broke, don't fix it
+        enable = true;
+        openFirewall = true;
+        settings = {
+          publish."disable-publishing" = false;
+          publish.publish-addresses = true;
+        };
+      };
+      networking.firewall.enable = lib.mkDefault true;
+      networking.firewall.allowPing = true;
       # networking.networkmanager.enable = true;
       services.stubby = {
         enable = false;
