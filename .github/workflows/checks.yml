@@ -26,6 +26,9 @@ jobs:
     permissions:
       contents: read
       id-token: write # OIDC token for the Tailscale GitHub Action
+    env:
+      NIX_CONFIG: |
+        access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

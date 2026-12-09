@@ -28,7 +28,6 @@ in
         fallback = true;
         extra-substituters = [
           "https://cache.manic.systems/"
-          "https://cache.forall.systems/"
           "https://nix-community.cachix.org/"
           "https://cache.curlew-rankine.ts.net/cache-1"
         ];

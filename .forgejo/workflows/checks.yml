@@ -18,6 +18,9 @@ jobs:
     name: "Run flake checks"
     runs-on: "nixos"
     timeout-minutes: 240
+    env:
+      NIX_CONFIG: |
+        access-tokens = github.com=${{ secrets.GH_READ_TOKEN }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -27,12 +30,11 @@ jobs:
       # does not outlive the job.
       - name: Keep celler config in the job temp dir
         run: echo "XDG_CONFIG_HOME=$RUNNER_TEMP/config" >> "$GITHUB_ENV"
+      - run: curl -s https://api.github.com/rate_limit | jq .resources.core
       - name: Check flakes
         env:
           # celler reads the token from this variable, so it stays out of the script text and command line.
           CELLER_TOKEN: ${{ secrets.CACHE_PUSH_TOKEN }}
-          NIX_CONFIG: |
-            access-tokens = github.com=${{ secrets.GH_READ_TOKEN }}
         run: |
           celler login elysium https://cache.curlew-rankine.ts.net
 
