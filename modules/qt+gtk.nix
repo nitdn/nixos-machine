@@ -5,7 +5,7 @@
 {
   # This adds all the packages in the environment
   # required to get uniform look on themes
-  flake.modules.nixos.pc =
+  flake.modules.nixos.graphical =
     { pkgs, ... }:
     {
       qt = {

@@ -653,7 +653,7 @@
         "module_alias": "usb:v05C8p038Fd0102dcEFdsc02dp01ic0Eisc02ip00in01"
       },
       {
-        "index": 35,
+        "index": 34,
         "attached_to": 30,
         "class_list": [
           "camera",
@@ -911,6 +911,7 @@
         "fpu_exception": false,
         "cpuid_level": 22,
         "write_protect": false,
+        "tlb_size": 11702,
         "clflush_size": 64,
         "cache_alignment": 64,
         "address_sizes": {
@@ -1159,82 +1160,6 @@
     ],
     "hub": [
       {
-        "index": 28,
-        "attached_to": 34,
-        "class_list": [
-          "usb",
-          "hub"
-        ],
-        "bus_type": {
-          "hex": "0086",
-          "name": "USB",
-          "value": 134
-        },
-        "slot": {
-          "bus": 0,
-          "number": 0
-        },
-        "base_class": {
-          "hex": "010a",
-          "name": "Hub",
-          "value": 266
-        },
-        "vendor": {
-          "hex": "0bda",
-          "name": "Generic",
-          "value": 3034
-        },
-        "device": {
-          "hex": "0411",
-          "name": "USB3.2 Hub",
-          "value": 1041
-        },
-        "revision": {
-          "hex": "0000",
-          "name": "0.02",
-          "value": 0
-        },
-        "model": "Generic USB3.2 Hub",
-        "sysfs_id": "/devices/pci0000:00/0000:00:14.0/usb2/2-1/2-1:1.0",
-        "sysfs_bus_id": "2-1:1.0",
-        "detail": {
-          "device_class": {
-            "hex": "0009",
-            "name": "hub",
-            "value": 9
-          },
-          "device_subclass": {
-            "hex": "0000",
-            "name": "per_interface",
-            "value": 0
-          },
-          "device_protocol": 3,
-          "interface_class": {
-            "hex": "0009",
-            "name": "hub",
-            "value": 9
-          },
-          "interface_subclass": {
-            "hex": "0000",
-            "name": "per_interface",
-            "value": 0
-          },
-          "interface_protocol": 0,
-          "interface_number": 0,
-          "interface_alternate_setting": 0
-        },
-        "hotplug": "usb",
-        "driver": "hub",
-        "driver_module": "usbcore",
-        "drivers": [
-          "hub"
-        ],
-        "driver_modules": [
-          "usbcore"
-        ],
-        "module_alias": "usb:v0BDAp0411d0002dc09dsc00dp03ic09isc00ip00in00"
-      },
-      {
         "index": 30,
         "attached_to": 23,
         "class_list": [
@@ -1257,7 +1182,7 @@
         },
         "vendor": {
           "hex": "1d6b",
-          "name": "Linux 7.3.5 xhci-hcd",
+          "name": "Linux 7.3.7 xhci-hcd",
           "value": 7531
         },
         "device": {
@@ -1271,7 +1196,7 @@
           "value": 0
         },
         "serial": "0000:00:14.0",
-        "model": "Linux 7.3.5 xhci-hcd xHCI Host Controller",
+        "model": "Linux 7.3.7 xhci-hcd xHCI Host Controller",
         "sysfs_id": "/devices/pci0000:00/0000:00:14.0/usb1/1-0:1.0",
         "sysfs_bus_id": "1-0:1.0",
         "resources": [
@@ -1323,92 +1248,6 @@
       },
       {
         "index": 33,
-        "attached_to": 30,
-        "class_list": [
-          "usb",
-          "hub"
-        ],
-        "bus_type": {
-          "hex": "0086",
-          "name": "USB",
-          "value": 134
-        },
-        "slot": {
-          "bus": 0,
-          "number": 0
-        },
-        "base_class": {
-          "hex": "010a",
-          "name": "Hub",
-          "value": 266
-        },
-        "vendor": {
-          "hex": "0bda",
-          "name": "Generic",
-          "value": 3034
-        },
-        "device": {
-          "hex": "5411",
-          "name": "USB2.1 Hub",
-          "value": 21521
-        },
-        "revision": {
-          "hex": "0000",
-          "name": "0.02",
-          "value": 0
-        },
-        "model": "Generic USB2.1 Hub",
-        "sysfs_id": "/devices/pci0000:00/0000:00:14.0/usb1/1-1/1-1:1.0",
-        "sysfs_bus_id": "1-1:1.0",
-        "resources": [
-          {
-            "type": "baud",
-            "speed": 480000000,
-            "bits": 0,
-            "stop_bits": 0,
-            "parity": 0,
-            "handshake": 0
-          }
-        ],
-        "detail": {
-          "device_class": {
-            "hex": "0009",
-            "name": "hub",
-            "value": 9
-          },
-          "device_subclass": {
-            "hex": "0000",
-            "name": "per_interface",
-            "value": 0
-          },
-          "device_protocol": 2,
-          "interface_class": {
-            "hex": "0009",
-            "name": "hub",
-            "value": 9
-          },
-          "interface_subclass": {
-            "hex": "0000",
-            "name": "per_interface",
-            "value": 0
-          },
-          "interface_protocol": 2,
-          "interface_number": 0,
-          "interface_alternate_setting": 1
-        },
-        "hotplug": "usb",
-        "driver": "hub",
-        "driver_module": "usbcore",
-        "drivers": [
-          "hub"
-        ],
-        "driver_modules": [
-          "usbcore"
-        ],
-        "module_alias": "usb:v0BDAp5411d0002dc09dsc00dp02ic09isc00ip02in00"
-      },
-      {
-        "index": 34,
         "attached_to": 23,
         "class_list": [
           "usb",
@@ -1430,7 +1269,7 @@
         },
         "vendor": {
           "hex": "1d6b",
-          "name": "Linux 7.3.5 xhci-hcd",
+          "name": "Linux 7.3.7 xhci-hcd",
           "value": 7531
         },
         "device": {
@@ -1444,7 +1283,7 @@
           "value": 0
         },
         "serial": "0000:00:14.0",
-        "model": "Linux 7.3.5 xhci-hcd xHCI Host Controller",
+        "model": "Linux 7.3.7 xhci-hcd xHCI Host Controller",
         "sysfs_id": "/devices/pci0000:00/0000:00:14.0/usb2/2-0:1.0",
         "sysfs_bus_id": "2-0:1.0",
         "detail": {
@@ -1591,7 +1430,7 @@
     ],
     "mouse": [
       {
-        "index": 41,
+        "index": 42,
         "attached_to": 0,
         "bus_type": {
           "hex": "0008",
@@ -1616,9 +1455,9 @@
           "hex": "0000",
           "value": 0
         },
-        "sysfs_id": "/devices/pci0000:00/0000:00:1f.4/i2c-13/13-002c/rmi4-00/input/input8",
+        "sysfs_id": "/devices/pci0000:00/0000:00:1f.4/i2c-0/0-002c/rmi4-00/input/input8",
         "unix_device_names": [
-          "/dev/input/event6",
+          "/dev/input/event5",
           "/dev/input/ + handler"
         ]
       }
@@ -1841,7 +1680,7 @@
       },
       {
         "index": 32,
-        "attached_to": 28,
+        "attached_to": 33,
         "class_list": [
           "network_controller",
           "usb"
@@ -1866,35 +1705,35 @@
           "value": 0
         },
         "vendor": {
-          "hex": "2357",
-          "name": "TP-Link",
-          "value": 9047
+          "hex": "0b95",
+          "name": "ASIX",
+          "value": 2965
         },
         "device": {
-          "hex": "0601",
-          "name": "USB 10/100/1000 LAN",
-          "value": 1537
+          "hex": "1790",
+          "name": "AX88179B",
+          "value": 6032
         },
         "revision": {
           "hex": "0000",
-          "name": "30.00",
+          "name": "2.00",
           "value": 0
         },
-        "serial": "000001",
-        "model": "TP-Link USB 10/100/1000 LAN",
-        "sysfs_id": "/devices/pci0000:00/0000:00:14.0/usb2/2-1/2-1.4/2-1.4:1.0",
-        "sysfs_bus_id": "2-1.4:1.0",
+        "serial": "001E301C",
+        "model": "ASIX AX88179B",
+        "sysfs_id": "/devices/pci0000:00/0000:00:14.0/usb2/2-1/2-1:2.0",
+        "sysfs_bus_id": "2-1:2.0",
         "unix_device_names": [
-          "enp0s20f0u1u4"
+          "enp0s20f0u1c2"
         ],
         "resources": [
           {
             "type": "hwaddr",
-            "address": 101
+            "address": 57
           },
           {
             "type": "phwaddr",
-            "address": 101
+            "address": 57
           }
         ],
         "detail": {
@@ -1910,34 +1749,34 @@
           },
           "device_protocol": 0,
           "interface_class": {
-            "hex": "00ff",
-            "name": "vendor_spec",
-            "value": 255
+            "hex": "0002",
+            "name": "comm",
+            "value": 2
           },
           "interface_subclass": {
-            "hex": "00ff",
-            "name": "vendor_spec",
-            "value": 255
+            "hex": "000d",
+            "name": "content_security",
+            "value": 13
           },
           "interface_protocol": 0,
           "interface_number": 0,
           "interface_alternate_setting": 0
         },
         "hotplug": "usb",
-        "driver": "r8152",
-        "driver_module": "r8152",
+        "driver": "cdc_ncm",
+        "driver_module": "cdc_ncm",
         "drivers": [
-          "r8152"
+          "cdc_ncm"
         ],
         "driver_modules": [
-          "r8152"
+          "cdc_ncm"
         ],
-        "module_alias": "usb:v2357p0601d3000dc00dsc00dp00icFFiscFFip00in00"
+        "module_alias": "usb:v0B95p1790d0200dc00dsc00dp00ic02isc0Dip00in00"
       }
     ],
     "network_interface": [
       {
-        "index": 36,
+        "index": 35,
         "attached_to": 13,
         "class_list": [
           "network_interface"
@@ -1979,47 +1818,6 @@
       },
       {
         "index": 37,
-        "attached_to": 32,
-        "class_list": [
-          "network_interface"
-        ],
-        "base_class": {
-          "hex": "0107",
-          "name": "Network Interface",
-          "value": 263
-        },
-        "sub_class": {
-          "hex": "0001",
-          "name": "Ethernet",
-          "value": 1
-        },
-        "model": "Ethernet network interface",
-        "sysfs_id": "/class/net/enp0s20f0u1u4",
-        "sysfs_device_link": "/devices/pci0000:00/0000:00:14.0/usb2/2-1/2-1.4/2-1.4:1.0",
-        "unix_device_names": [
-          "enp0s20f0u1u4"
-        ],
-        "resources": [
-          {
-            "type": "hwaddr",
-            "address": 101
-          },
-          {
-            "type": "phwaddr",
-            "address": 101
-          }
-        ],
-        "driver": "r8152",
-        "driver_module": "r8152",
-        "drivers": [
-          "r8152"
-        ],
-        "driver_modules": [
-          "r8152"
-        ]
-      },
-      {
-        "index": 38,
         "attached_to": 0,
         "class_list": [
           "network_interface"
@@ -2042,6 +1840,47 @@
       },
       {
         "index": 39,
+        "attached_to": 32,
+        "class_list": [
+          "network_interface"
+        ],
+        "base_class": {
+          "hex": "0107",
+          "name": "Network Interface",
+          "value": 263
+        },
+        "sub_class": {
+          "hex": "0001",
+          "name": "Ethernet",
+          "value": 1
+        },
+        "model": "Ethernet network interface",
+        "sysfs_id": "/class/net/enp0s20f0u1c2",
+        "sysfs_device_link": "/devices/pci0000:00/0000:00:14.0/usb2/2-1/2-1:2.0",
+        "unix_device_names": [
+          "enp0s20f0u1c2"
+        ],
+        "resources": [
+          {
+            "type": "hwaddr",
+            "address": 57
+          },
+          {
+            "type": "phwaddr",
+            "address": 57
+          }
+        ],
+        "driver": "cdc_ncm",
+        "driver_module": "cdc_ncm",
+        "drivers": [
+          "cdc_ncm"
+        ],
+        "driver_modules": [
+          "cdc_ncm"
+        ]
+      },
+      {
+        "index": 40,
         "attached_to": 8,
         "class_list": [
           "network_interface"
@@ -2586,6 +2425,90 @@
     "system": {
       "form_factor": "laptop"
     },
+    "usb": [
+      {
+        "index": 28,
+        "attached_to": 33,
+        "class_list": [
+          "usb",
+          "unknown"
+        ],
+        "bus_type": {
+          "hex": "0086",
+          "name": "USB",
+          "value": 134
+        },
+        "slot": {
+          "bus": 0,
+          "number": 0
+        },
+        "base_class": {
+          "hex": "0000",
+          "name": "Unclassified device",
+          "value": 0
+        },
+        "sub_class": {
+          "hex": "0000",
+          "name": "Unclassified device",
+          "value": 0
+        },
+        "vendor": {
+          "hex": "0b95",
+          "name": "ASIX",
+          "value": 2965
+        },
+        "device": {
+          "hex": "1790",
+          "name": "AX88179B",
+          "value": 6032
+        },
+        "revision": {
+          "hex": "0000",
+          "name": "2.00",
+          "value": 0
+        },
+        "serial": "001E301C",
+        "model": "ASIX AX88179B",
+        "sysfs_id": "/devices/pci0000:00/0000:00:14.0/usb2/2-1/2-1:2.1",
+        "sysfs_bus_id": "2-1:2.1",
+        "detail": {
+          "device_class": {
+            "hex": "0000",
+            "name": "per_interface",
+            "value": 0
+          },
+          "device_subclass": {
+            "hex": "0000",
+            "name": "per_interface",
+            "value": 0
+          },
+          "device_protocol": 0,
+          "interface_class": {
+            "hex": "000a",
+            "name": "data",
+            "value": 10
+          },
+          "interface_subclass": {
+            "hex": "0000",
+            "name": "per_interface",
+            "value": 0
+          },
+          "interface_protocol": 1,
+          "interface_number": 1,
+          "interface_alternate_setting": 1
+        },
+        "hotplug": "usb",
+        "driver": "cdc_ncm",
+        "driver_module": "cdc_ncm",
+        "drivers": [
+          "cdc_ncm"
+        ],
+        "driver_modules": [
+          "cdc_ncm"
+        ],
+        "module_alias": "usb:v0B95p1790d0200dc00dsc00dp00ic0Aisc00ip01in01"
+      }
+    ],
     "usb_controller": [
       {
         "index": 23,
@@ -2923,28 +2846,28 @@
         "handle": 36,
         "name": "Firmware Version Info",
         "handles": [
-          257698037822,
+          261993005119,
+          257698037821,
           253403070524,
-          249108103227,
-          58
+          59
         ]
       },
       {
         "handle": 37,
         "name": "Intel(R) Silicon View Technology",
         "handles": [
-          66
+          67
         ]
       },
       {
         "handle": 38,
         "name": "$MEI",
         "handles": [
-          61
+          62
         ]
       },
       {
-        "handle": 47,
+        "handle": 48,
         "power": {
           "hex": "0002",
           "name": "Not Implemented",

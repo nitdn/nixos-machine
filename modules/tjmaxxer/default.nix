@@ -117,6 +117,7 @@ in
     modules = lib.attrValues {
       inherit (nixosModules)
         pc
+        graphical
         tjmaxxer
         ;
     };

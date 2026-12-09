@@ -5,10 +5,11 @@
 { config, ... }:
 let
   inherit (config.meta) username;
+
 in
 {
   flake.modules.nixos = {
-    pc = _: {
+    graphical = _: {
       # services.displayManager.plasma-login-manager.enable = true;
       services.displayManager.noctalia-greeter = {
         enable = true;

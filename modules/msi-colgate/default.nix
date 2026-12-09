@@ -33,6 +33,13 @@ in
   };
 
   flake.nixosConfigurations.msi-colgate = inputs.nixpkgs.lib.nixosSystem {
-    modules = lib.attrValues { inherit (nixosModules) pc work msi-colgate; };
+    modules = lib.attrValues {
+      inherit (nixosModules)
+        pc
+        graphical
+        work
+        msi-colgate
+        ;
+    };
   };
 }

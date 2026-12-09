@@ -34,8 +34,13 @@ in
       ];
       networking.hostName = "disko-elysium"; # Define your hostname.
       system.stateVersion = "25.05"; # Did you read the comment?
-      hardware.graphics = {
-        # enable32Bit = true;
+      hardware.facter.detected.graphics.enable = lib.mkDefault false;
+      specialisation.graphical.configuration = _: {
+        hardware.facter.detected.graphics.enable = true;
+        imports = with nixosModules; [ graphical ];
+        hardware.graphics = {
+          # enable32Bit = true;
+        };
       };
       hardware.enableRedistributableFirmware = true;
       services.logind.settings.Login = {
@@ -49,26 +54,9 @@ in
           enp0s20f0u1c2 = {
             wakeOnLan.enable = true;
           };
-          enp2s0 = {
-            wakeOnLan.enable = true;
-          };
         };
         firewall = {
           allowedUDPPorts = [ 9 ];
-        };
-      };
-      networking.bonds = {
-        bond0 = {
-          interfaces = [
-            "enp2s0"
-            "enp0s20f0u1c2"
-          ];
-          driverOptions = {
-            miimon = "100"; # Monitor MII link every 100ms
-            # mode = "balance-alb";
-            mode = "802.3ad";
-            xmit_hash_policy = "layer3+4"; # IP and TCP/UDP hash
-          };
         };
       };
 
@@ -79,7 +67,7 @@ in
           turbo = "never";
         };
         charger = {
-          governor = "performance";
+          governor = "powersave";
           turbo = "auto";
         };
       };

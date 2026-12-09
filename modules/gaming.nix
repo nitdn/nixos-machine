@@ -20,7 +20,7 @@ in
 
 {
   flake.modules.nixos = {
-    pc =
+    graphical =
       {
         pkgs,
         config,

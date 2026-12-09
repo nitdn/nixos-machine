@@ -124,7 +124,7 @@
       theme.mode = lib.mkForce "light";
     };
   };
-  flake.modules.nixos.pc =
+  flake.modules.nixos.graphical =
     { pkgs, ... }:
     {
       wrappers.noctalia-v5.enable = true;

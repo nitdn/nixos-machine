@@ -86,7 +86,7 @@
       };
     };
   config.flake.modules.nixos = {
-    pc =
+    graphical =
       { pkgs, config, ... }:
       let
         niriPkg = config.wrappers.niri-pc.wrapper;

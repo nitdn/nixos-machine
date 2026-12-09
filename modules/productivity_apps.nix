@@ -32,7 +32,6 @@ let
         pkgs.naps2
         pkgs.hunspell
         pkgs.hunspellDicts.en-gb-large
-        pkgs.zathura
         pkgs.mesa.opencl
         pkgs.krita
         pkgs.faugus-launcher
