@@ -31,18 +31,12 @@ jobs:
         env:
           # celler reads the token from this variable, so it stays out of the script text and command line.
           CELLER_TOKEN: ${{ secrets.CACHE_PUSH_TOKEN }}
+          NIX_CONFIG: |
+            access-tokens = github.com=${{ secrets.GH_READ_TOKEN }}
         run: |
           celler login elysium https://cache.curlew-rankine.ts.net
 
-          # Fetch the flake inputs once, in a single process, and cache them in celler so
-          # later runs substitute them instead of downloading and unpacking from GitHub.
-          nix flake archive --json . \
-            | jq -r '.inputs | .. | .path? // empty' | sort -u \
-            | xargs celler push elysium:cache-1
           nix-fast-build \
-            --flake "github:Mic92/nix-fast-build#packages" \
-            --flake "github:celler-cache/celler#packages" \
-            --flake "github:manic-systems/tack#packages" \
             --flake ".#devShells" \
             --flake ".#checks" \
             --flake ".#packages" \

@@ -5,7 +5,6 @@
 {
   perSystem =
     {
-      inputs',
       pkgs,
       config,
       ...
@@ -15,8 +14,7 @@
         TACK_NIX_CONF_TOKENS = "1";
         packages =
           lib.attrValues {
-            inherit (config.packages) jujutsu-pc;
-            inherit (inputs'.tack.packages) tack;
+            inherit (config.packages) jujutsu-pc tack;
             inherit (pkgs)
               dix
               github-cli

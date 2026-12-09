@@ -23,6 +23,7 @@ in
     {
       pkgs,
       system,
+      inputs',
       ...
     }:
     let
@@ -53,6 +54,9 @@ in
       };
       packages = {
         bizhub-225i = pkgs.callPackage ../../pkgs/bizhub-225i.nix { src = bizhub-225i; };
+        nix-fast-build = inputs'.nix-fast-build.packages.default;
+        celler = inputs'.celler.packages.default;
+        tack = inputs'.tack.packages.default;
       };
       treefmt.programs =
         lib.genAttrs
