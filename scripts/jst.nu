@@ -100,13 +100,16 @@ def fast [machine: string@hostnames] {
 
 # Remote deploys
 export def deploy [hostname: string@hostnames # The hostname argument
- --switch(-s) # Whether to use switch or test
-] {
-  let command = if $switch { "switch" } else { "test" }
+  reboot_at: string = "2:00" # When to reboot the system, only applies if --boot is set
+  --boot(-b) # Whether to use boot or test
+  ] {
+  let command = if $boot { "boot" } else { "test" }
 
-  (
-    nh os $command . --hostname $hostname --target-host $"(whoami)@($hostname).local"
-  )
+  nh os $command . --hostname $hostname --target-host root@($hostname)
+
+  if $boot {
+    systemctl reboot --host root@($hostname) --when $reboot_at
+  }
 }
 
 export def switch [hostname: string@hostnames] { nixos-rebuild switch --flake . --elevate run0 }
