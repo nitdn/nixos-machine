@@ -37,9 +37,9 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "cade",
-    "rev": "38ecbfb21331026f0be2bcec176b70de413f0cb1",
-    "narHash": "sha256-+uyu2bUW7d7xU9Q057geAi5yemTn0iv5cz+oYNysadY=",
-    "lastModified": 1796203092,
+    "rev": "e1ecd37caff8c21597e07dc2f59fb9b0515cb385",
+    "narHash": "sha256-0ei1gLUoRoohiAU8n7w9LYVBVTIsc9B0tbwTVA5lHgI=",
+    "lastModified": 1796807811,
     "public": true
   },
   "celler": {
@@ -71,9 +71,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "fenix",
-    "rev": "c0e82cad53833b053f4e1ec2c596cb3b18f00cbf",
-    "narHash": "sha256-I4XtLHtuQa4roY8uky/9PqPSpm5sqt6uWkmY5eRxzN0=",
-    "lastModified": 1795540720
+    "rev": "4c6448693c6aa45850e98cb42a7e47e08b8bfd84",
+    "narHash": "sha256-r5W1jkt5TBJxSLr99YIeXF35AyOLC39Mhkm4iZxDD6M=",
+    "lastModified": 1796176042
   },
   "flake-parts": {
     "type": "github",
@@ -104,9 +104,9 @@
     "type": "github",
     "owner": "schembriaiden",
     "repo": "helium-browser-nix-flake",
-    "rev": "77fc1936850b4cf2f10275bbbbe237b445e32d55",
-    "narHash": "sha256-LoAUS+cHY3js9oXsEUY6C105Ky+uSOu+XAWAL8lo+Hc=",
-    "lastModified": 1796469794,
+    "rev": "7810311b5738bc2450752444ec8a1447fa6fa512",
+    "narHash": "sha256-V5gqPXJcPYIBwEVB6NWU9qYQIXgS5Q3pohCDPkKuiqM=",
+    "lastModified": 1796901829,
     "public": true
   },
   "inshellah": {
@@ -155,18 +155,18 @@
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.1344.c8885d2a398f/nixexprs.tar.zst?lastModified=1796465000&rev=c8885d2a398f53541d10ffc942829889bb43c941",
-    "rev": "c8885d2a398f53541d10ffc942829889bb43c941",
-    "narHash": "sha256-hCvvJHIIXqLkWF3s8ea3wXsDV8QvGEtaSucBEtKTRHg=",
-    "lastModified": 1796465000
+    "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.1731.4d32be5ef474/nixexprs.tar.zst?lastModified=1796759870&rev=4d32be5ef474bfdd57d7074c70e61e1f029b62af",
+    "rev": "4d32be5ef474bfdd57d7074c70e61e1f029b62af",
+    "narHash": "sha256-mmnEk77AphSjhcMOY7CCmtB/PfQIg0iNzMWOxLbOgO0=",
+    "lastModified": 1796759870
   },
   "rust-analyzer": {
     "type": "github",
     "owner": "rust-lang",
     "repo": "rust-analyzer",
-    "rev": "9c74e78e01d7cd31663f4ecf71e65b1cc4b9ccb8",
-    "narHash": "sha256-dQs68Zn+7G1CX+Z40TmtPCIfw3fpfYEuZ90EqiZWIaE=",
-    "lastModified": 1795455634
+    "rev": "9e0a0845515f823aeacd03f4b632cdf9a4a3538e",
+    "narHash": "sha256-wygZSkluXT7d5Nl5jb1o/ExivPVQ04kJvUnBIgEr7ak=",
+    "lastModified": 1796169377
   },
   "sops-nix": {
     "type": "github",
@@ -190,9 +190,9 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "tack",
-    "rev": "ddeb38a19587b5054a16ded40305b8984896ba2b",
-    "narHash": "sha256-iadHF9f6yQJQZpzGoK+1jls+yaGDZ/Ob6rpDVsbbH7c=",
-    "lastModified": 1796673811,
+    "rev": "9402a3b42d9638ab71c08a074e4755730ecb7a61",
+    "narHash": "sha256-dxoyn56hF0karF5GHImcaacMRMTEgOBUMczB423ih1U=",
+    "lastModified": 1796864130,
     "public": true
   },
   "treefmt-nix": {

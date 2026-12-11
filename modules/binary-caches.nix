@@ -8,7 +8,8 @@ let
       substituters = [
         # "https://nix-community.cachix.org/"
         "https://cache.manic.systems/"
-        "https://cache.forall.systems/"
+        # this is the worst substituter
+        # "https://cache.forall.systems/"
         "https://nix-community.cachix.org/"
         # This does build oh god
         "https://cache.curlew-rankine.ts.net/cache-1"
