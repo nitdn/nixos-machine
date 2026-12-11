@@ -38,14 +38,7 @@ _:
       in
       {
         config = {
-          extraSettings = [
-            {
-              include = [
-                { optional = true; }
-                "~/.config/niri/noctalia.kdl"
-              ];
-            }
-          ];
+
           settings = {
             spawn-at-startup = [
               noctaliaExe
