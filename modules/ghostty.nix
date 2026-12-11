@@ -9,7 +9,10 @@ _: {
         imports = [ wlib.wrapperModules.ghostty ];
         settings = {
           theme = "noctalia";
-          font-family = "Iosevka Extended";
+          font-family = [
+            "Iosevka Extended"
+            "Noto Sans Bengali"
+          ];
           font-size = 14;
           command = "nu";
           background-opacity = 0.75;

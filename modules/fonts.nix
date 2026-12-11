@@ -24,13 +24,15 @@
       fonts.fontconfig.defaultFonts = lib.mkIf config.hardware.graphics.enable {
         sansSerif = [
           "Atkinson Hyperlegible Next"
-          "Noto Sans"
+          "Noto Sans Bengali"
         ];
         serif = [
           "Noto Serif"
+          "Noto Serif Bengali"
         ];
         monospace = [
           "Iosevka Extended"
+          "Noto Sans Bengali"
         ];
       };
     };
