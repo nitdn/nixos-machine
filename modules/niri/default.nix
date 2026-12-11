@@ -19,16 +19,15 @@
       config = {
         extraSettings = [
           { include = ./default_config.kdl; }
+          {
+            include = [
+              { optional = true; }
+              "~/.config/niri/config.kdl"
+            ];
+          }
         ];
         settings = {
           spawn-at-startup = [
-            [
-              "wl-clip-persist"
-              "--clipboard"
-              "regular"
-              "--all-mime-type-regex"
-              "'^(?!x-kde-passwordManagerHint).+'"
-            ]
           ];
           environment = {
           };
@@ -96,6 +95,7 @@
         programs.niri.package = niriPkg;
         environment.systemPackages = lib.mkIf config.programs.niri.enable [
           pkgs.xwayland-satellite
+          pkgs.wl-clipboard-rs
         ];
       };
     tjmaxxer = _: {
