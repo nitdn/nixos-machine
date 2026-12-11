@@ -47,6 +47,9 @@ let
           pkgs.fcitx5-openbangla-keyboard
         ];
       };
+      environment.variables = {
+        QT_IM_MODULE = "fcitx";
+      };
       fonts.packages = [
         pkgs.corefonts
         pkgs.winePackages.fonts
