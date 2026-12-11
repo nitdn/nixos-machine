@@ -104,9 +104,9 @@
     "type": "github",
     "owner": "schembriaiden",
     "repo": "helium-browser-nix-flake",
-    "rev": "77fc1936850b4cf2f10275bbbbe237b445e32d55",
-    "narHash": "sha256-LoAUS+cHY3js9oXsEUY6C105Ky+uSOu+XAWAL8lo+Hc=",
-    "lastModified": 1796469794,
+    "rev": "7810311b5738bc2450752444ec8a1447fa6fa512",
+    "narHash": "sha256-V5gqPXJcPYIBwEVB6NWU9qYQIXgS5Q3pohCDPkKuiqM=",
+    "lastModified": 1796901829,
     "public": true
   },
   "inshellah": {
