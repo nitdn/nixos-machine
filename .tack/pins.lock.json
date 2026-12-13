@@ -46,9 +46,9 @@
     "type": "github",
     "owner": "celler-cache",
     "repo": "celler",
-    "rev": "561cfc49dd218def6a3dee5e892ba39cb972bb0b",
-    "narHash": "sha256-qW1Fvyjns/gPMbLJPkLZXO8OAQrNcl4yxI98C8bDfeo=",
-    "lastModified": 1796637346,
+    "rev": "1c42bb164a4f06b277be0579b1e77d548ae261b1",
+    "narHash": "sha256-/f0C9GPhNloDiHdGBzmrDrtvIyRV+UvJGavUugYPyfw=",
+    "lastModified": 1797118729,
     "public": true
   },
   "crane": {
@@ -104,9 +104,9 @@
     "type": "github",
     "owner": "schembriaiden",
     "repo": "helium-browser-nix-flake",
-    "rev": "7810311b5738bc2450752444ec8a1447fa6fa512",
-    "narHash": "sha256-V5gqPXJcPYIBwEVB6NWU9qYQIXgS5Q3pohCDPkKuiqM=",
-    "lastModified": 1796901829,
+    "rev": "7f83f596613003e1ab4c2d5e9fda4dbf1de7ed2b",
+    "narHash": "sha256-CD0mapqB8+KV09PjqG447+4SVVroYr42o04B1sIIm14=",
+    "lastModified": 1796983410,
     "public": true
   },
   "inshellah": {
@@ -155,10 +155,10 @@
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.1731.4d32be5ef474/nixexprs.tar.zst?lastModified=1796759870&rev=4d32be5ef474bfdd57d7074c70e61e1f029b62af",
-    "rev": "4d32be5ef474bfdd57d7074c70e61e1f029b62af",
-    "narHash": "sha256-mmnEk77AphSjhcMOY7CCmtB/PfQIg0iNzMWOxLbOgO0=",
-    "lastModified": 1796759870
+    "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.2320.ff8c1669a92f/nixexprs.tar.zst?lastModified=1797089183&rev=ff8c1669a92f2e940794464130164ea73ed8c9a6",
+    "rev": "ff8c1669a92f2e940794464130164ea73ed8c9a6",
+    "narHash": "sha256-xnDxh/L4PLj+cYEfC4Otfi7O0VabGMHUmFxlcRqAgJc=",
+    "lastModified": 1797089183
   },
   "rust-analyzer": {
     "type": "github",
