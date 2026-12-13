@@ -2,11 +2,7 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-{
-  # inputs,
-  lib,
-  ...
-}:
+_:
 {
   flake.wrappers = {
     noctalia-v5 =
@@ -30,7 +26,9 @@
             pkgs.zbar
             pkgs.tesseract
           ];
-          settings = lib.readFile ./noctalia-config.toml |> lib.fromTOML;
+          settings = {
+            include.files = [ ./config.toml ];
+          };
         };
       };
 
@@ -121,7 +119,7 @@
 
   flake.modules.nixos.lightMode = _: {
     wrappers.noctalia-v5.settings = {
-      theme.mode = lib.mkForce "light";
+      theme.mode = "light";
     };
   };
   flake.modules.nixos.graphical =

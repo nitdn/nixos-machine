@@ -29,9 +29,9 @@ enable_ddcutil = true
 enabled = false
 schema_version = 2
 widget_order = [
-  "lockscreen-login-box@HDMI-A-1",
   "lockscreen-login-box@winit",
   "lockscreen-login-box@DP-2",
+  "lockscreen-login-box@WL-1",
 ]
 
 [lockscreen_widgets.grid]
@@ -62,6 +62,8 @@ show_caps_lock = true
 show_keyboard_layout = true
 show_login_button = true
 show_media = true
+show_media_controls = true
+show_password_reveal = true
 show_session_buttons = true
 show_unlock_hint = true
 show_weather = true
@@ -93,6 +95,35 @@ show_session_buttons = true
 show_unlock_hint = true
 show_weather = true
 
+[lockscreen_widgets.widget."lockscreen-login-box@WL-1"]
+box_height = 196.0
+box_width = 810.0
+cx = 934.0
+cy = 886.0
+output = "WL-1"
+placement_height = 1068.0
+placement_width = 1868.0
+rotation = 0.0
+type = "login_box"
+
+[lockscreen_widgets.widget."lockscreen-login-box@WL-1".settings]
+background_color = "surface_container"
+background_opacity = 0.88
+background_radius = 12.0
+center_password_text = false
+input_opacity = 1.0
+input_radius = 6.0
+layout = "regular"
+show_caps_lock = true
+show_keyboard_layout = true
+show_login_button = true
+show_media = true
+show_media_controls = true
+show_password_reveal = true
+show_session_buttons = true
+show_unlock_hint = true
+show_weather = true
+
 [lockscreen_widgets.widget."lockscreen-login-box@winit"]
 box_height = 196.0
 box_width = 810.0
@@ -116,6 +147,8 @@ show_caps_lock = true
 show_keyboard_layout = true
 show_login_button = true
 show_media = true
+show_media_controls = true
+show_password_reveal = true
 show_session_buttons = true
 show_unlock_hint = true
 show_weather = true
@@ -124,19 +157,16 @@ show_weather = true
 panel_position = "auto"
 
 [plugins]
-enabled = [
-  "icefish/phone-connect",
-  "setyvii/niri-rules-studio",
-  "noctalia/notes",
-]
+enabled = ["icefish/phone-connect", "noctalia/notes"]
 
 [shell]
+launch_apps_as_systemd_services = true
 password_style = "random"
 polkit_agent = true
 settings_window_translucent = true
 
 [shell.panel]
-transparency_mode = "soft"
+transparency_mode = "glass"
 
 [shell.session]
 grid = true
@@ -145,6 +175,7 @@ grid = true
 builtin = "Gruvbox"
 community_palette = "Oxocarbon"
 source = "wallpaper"
+terminal_colors = "standard"
 wallpaper_scheme = "m3-content"
 
 [theme.templates]
@@ -160,8 +191,9 @@ builtin_ids = [
   "kitty",
   "niri",
   "qt",
+  "umbriel",
 ]
-community_ids = ["zen-browser", "discord", "steam", "zathura", "fcitx5", "rio"]
+community_ids = ["pywalfox", "discord", "steam", "fcitx5"]
 
 [wallpaper]
 directory = "/home/ssmvabaa/wallpapers"
