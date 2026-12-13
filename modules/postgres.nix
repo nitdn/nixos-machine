@@ -4,34 +4,7 @@
 
 _:
 let
-  postgresModule = { pkgs, config, ... }: {
-    services.postgresql = {
-      enable = true;
-      package = pkgs.postgresql_18;
-      identMap = ''
-        # ArbitraryMapName  systemUser  DBUser
-          superuser_map     root        postgres
-          superuser_map     postgres    postgres
-          superuser_map     /^(.*)$     \1 # Let other names log in as themselves
-      '';
-      authentication = pkgs.lib.mkOverride 10 ''
-        # type   database   DBuser    auth-method   optional_ident_map
-        # local  all        all       trust
-          local  all        postgres  peer          map=superuser_map
-          local  sameuser   all       peer          map=superuser_map
-      '';
-    };
-    services.postgresqlBackup = {
-      enable = true;
-      startAt = config.system.autoUpgrade.dates;
-    };
-  };
-in
-{
-  flake.modules.nixos.homelab = {
-    imports = [ postgresModule ];
-  };
-  flake.modules.nixos.vps =
+  postgresModule =
     {
       pkgs,
       lib,
@@ -39,23 +12,32 @@ in
       ...
     }:
     {
-      imports = [ postgresModule ];
-      services.nginx.streamConfig = ''
-        server {
-          listen 9856;
-          proxy_connect_timeout 60s;
-          proxy_socket_keepalive on;
-          proxy_pass localhost:5432;
-        }
-      '';
-      networking.firewall.allowedTCPPorts = [ 9856 ];
-
+      services.postgresql = {
+        enable = true;
+        package = pkgs.postgresql_19;
+        identMap = ''
+          # ArbitraryMapName  systemUser  DBUser
+            superuser_map     root        postgres
+            superuser_map     postgres    postgres
+            superuser_map     /^(.*)$     \1 # Let other names log in as themselves
+        '';
+        authentication = pkgs.lib.mkOverride 10 ''
+          # type   database   DBuser    auth-method   optional_ident_map
+          # local  all        all       trust
+            local  all        postgres  peer          map=superuser_map
+            local  sameuser   all       peer          map=superuser_map
+        '';
+      };
+      services.postgresqlBackup = {
+        enable = true;
+        startAt = config.system.autoUpgrade.dates;
+      };
       environment.systemPackages = [
         (
           let
             # XXX specify the postgresql package you'd like to upgrade to.
             # Do not forget to list the extensions you need.
-            newPostgres = pkgs.postgresql_17.withPackages (_pp: [
+            newPostgres = pkgs.postgresql_19.withPackages (_pp: [
               # pp.plv8
             ]);
             cfg = config.services.postgresql;
@@ -82,6 +64,20 @@ in
           ''
         )
       ];
+    };
+in
+{
+  flake.modules.nixos.homelab = {
+    imports = [ postgresModule ];
+  };
+  flake.modules.nixos.vps =
+    {
+      config,
+      ...
+    }:
+    {
+      imports = [ postgresModule ];
+
       sops.secrets.pgtls-crt = {
         format = "binary";
         owner = config.systemd.services.postgresql.serviceConfig.User;
