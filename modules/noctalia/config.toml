@@ -18,7 +18,7 @@ end = [
 ]
 position = "right"
 scale = 1.400000013411045
-smart_auto_hide = true
+smart_auto_hide = false
 start = ["launcher", "wallpaper", "workspaces", "notes"]
 thickness = 40
 
@@ -29,9 +29,9 @@ enable_ddcutil = true
 enabled = false
 schema_version = 2
 widget_order = [
+  "lockscreen-login-box@HDMI-A-1",
   "lockscreen-login-box@winit",
   "lockscreen-login-box@DP-2",
-  "lockscreen-login-box@WL-1",
 ]
 
 [lockscreen_widgets.grid]
@@ -193,7 +193,7 @@ builtin_ids = [
   "qt",
   "umbriel",
 ]
-community_ids = ["pywalfox", "discord", "steam", "fcitx5"]
+community_ids = ["pywalfox", "discord", "libreoffice", "steam", "obs", "fcitx5"]
 
 [wallpaper]
 directory = "/home/ssmvabaa/wallpapers"

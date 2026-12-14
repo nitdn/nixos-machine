@@ -21,9 +21,6 @@ export def health [] {
 @category  'Remote operations'
 export def ci [revset: string = @- # The jj revset
 ] {
-  # Updating other bookmarks tends to reset checks
-  jj bookmark advance main
-
   jj git push -c ($revset) --remote flake-mirror
 
   # jj git push -c ($revset) --remote tngl-mirror
@@ -46,6 +43,9 @@ export def pr [revset: string = @- # The jj revset
 @category  'Remote operations'
 export def trunk [revset: string = @- # The jj revset
 ] {
+  # Updating other bookmarks tends to reset checks
+  jj bookmark advance main
+
   jj git push -r ($revset) --remote flake-mirror --bookmark main
 
   # jj git push -r ($revset) --remote tngl-mirror --bookmark main

@@ -2,8 +2,7 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-_:
-{
+_: {
   flake.wrappers = {
     noctalia-v5 =
       {
