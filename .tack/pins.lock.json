@@ -155,10 +155,10 @@
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.2320.ff8c1669a92f/nixexprs.tar.zst?lastModified=1797089183&rev=ff8c1669a92f2e940794464130164ea73ed8c9a6",
-    "rev": "ff8c1669a92f2e940794464130164ea73ed8c9a6",
-    "narHash": "sha256-xnDxh/L4PLj+cYEfC4Otfi7O0VabGMHUmFxlcRqAgJc=",
-    "lastModified": 1797089183
+    "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.2421.93e159b2eb45/nixexprs.tar.zst?lastModified=1797125402&rev=93e159b2eb4521db5e8710e175eec9cbbe4043c5",
+    "rev": "93e159b2eb4521db5e8710e175eec9cbbe4043c5",
+    "narHash": "sha256-zthlNohAiYfM/EOSXtqqRsLdQXLPrEfDPJIWmUe1lFk=",
+    "lastModified": 1797125402
   },
   "rust-analyzer": {
     "type": "github",
@@ -208,9 +208,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-wrapper-modules",
-    "rev": "7883c429e1e74337a9c7ff6b6faf417064b4b89e",
-    "narHash": "sha256-CDnqy7SmyAzZdzgSt9Bud0O9ISxVJtiyAtX33EpET0k=",
-    "lastModified": 1797199512,
+    "rev": "34433c435e5612dd8f1fdf1479cd8050950b4714",
+    "narHash": "sha256-RsXfeHvnVUZ9XQQvyZPno2/OpIA8uoZCo6k/rZ9YEd0=",
+    "lastModified": 1797282968,
     "public": true
   }
 }
