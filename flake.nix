@@ -4,13 +4,6 @@
 
 {
   description = "A variety of machines powered by NixOS™";
-  inputs = {
-    empty = {
-      url = "file:///dev/null";
-      flake = false;
-    };
-    nixpkgs.follows = "empty";
-  };
 
   outputs =
     { self, ... }@args:
@@ -19,14 +12,11 @@
         overrides = args.tackOverrides or { };
         flakeInputs = args;
       };
-      inputs =
-        args
-        // inputs'
-        // {
-          self = self // {
-            inherit inputs;
-          };
+      inputs = inputs' // {
+        self = self // {
+          inherit inputs;
         };
+      };
 
     in
     inputs.flake-parts.lib.mkFlake
