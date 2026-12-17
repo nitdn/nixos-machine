@@ -105,7 +105,7 @@ export def deploy [hostname: string@hostnames # The hostname argument
   ] {
   let command = if $boot { "boot" } else { "test" }
 
-  nh os $command . --hostname $hostname --target-host root@($hostname)
+  nh os $command . --hostname $hostname --target-host root@($hostname) --use-substitutes
 
   if $boot {
     systemctl reboot --host root@($hostname) --when $reboot_at
