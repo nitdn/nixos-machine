@@ -97,6 +97,10 @@ url = "github:celler-cache/celler"
 [inputs.nix-fast-build]
 url = "github:Mic92/nix-fast-build"
 
+[inputs.freshrss-af-readability]
+url = "gh:Niehztog/freshrss-af-readability"
+type = "fetch"
+
 [tack]
 recomposable = true
 fetch_mode = "build"

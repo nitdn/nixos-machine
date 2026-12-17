@@ -5,6 +5,7 @@
     "cade": "github:manic-systems/cade/",
     "celler": "github:celler-cache/celler",
     "flake-parts": "github:hercules-ci/flake-parts",
+    "freshrss-af-readability": "github:Niehztog/freshrss-af-readability",
     "helium-browser": "github:schembriaiden/helium-browser-nix-flake",
     "inshellah": "github:manic-systems/inshellah/",
     "microvm": "github:microvm-nix/microvm.nix",
@@ -91,6 +92,19 @@
     "rev": "cd489559845d81f673a12885576016c65cbe9363",
     "narHash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU=",
     "lastModified": 1794427683
+  },
+  "freshrss-af-readability": {
+    "type": "github",
+    "owner": "Niehztog",
+    "repo": "freshrss-af-readability",
+    "rev": "082472c34368a564ee7efdde29124ff68b021903",
+    "narHash": "sha256-ClcNJLdXVWfwsqPPiFZlJDlFuUAUcU1i0ElhjDrRNQ8=",
+    "lastModified": 1793737517,
+    "archive": {
+      "hash": "sha256-N4ykcvbaLPx1YqT0Iql0nLZeQybQHq4smJ0mA85OFZk=",
+      "outHash": "sha256-B1UHQpCkxBVHOxW8ZHDH7+/FV7wLt6j9y3YOpD64wcY="
+    },
+    "public": true
   },
   "git-hooks": {
     "type": "github",

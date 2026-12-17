@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 
-_: {
+{ inputs, ... }: {
   flake.modules.nixos.homelab =
     {
       pkgs,
@@ -87,17 +87,11 @@ _: {
           reddit-image
 
           (freshrss-extensions.buildFreshRssExtension {
-            FreshRssExtUniqueId = "xExtension-XProfiles";
-            pname = "xExtension-XProfiles";
-            version = "0.1.4";
-            src = pkgs.fetchFromGitHub {
-              owner = "shcheglovnd";
-              repo = "FreshRSS-xExtension-XProfiles";
-              rev = "b7cf9a0d0af233fb88cd2f3f99df8f8b6ee6b312";
-              hash = "sha256-hKDa5+kcEFNvIEkvhHKJMHY++M5fmDjzrR+i2a0e28U=";
-            };
+            FreshRssExtUniqueId = "xExtension-af_readability";
+            pname = "xExtension-af_readability";
+            version = "untagged-unstable";
+            src = inputs.freshrss-af-readability;
           })
-
         ];
         database = {
           type = "pgsql";
