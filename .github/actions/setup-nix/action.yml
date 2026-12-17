@@ -32,8 +32,6 @@ runs:
         extra-conf: >
           build-dir = /nix/build
 
-          access-tokens = github.com=${{ github.token }}
-
           keep-env-derivations = true
 
           keep-outputs = true
