@@ -5,10 +5,6 @@
 # These are the hosts I have
 def hostnames [] { ["tjmaxxer", "msi-colgate", "disko-elysium"] }
 
-#Catchall to overload base jst
-@category  'Debug'
-export def main []: nothing -> nothing { health }
-
 # Print if the import is working
 @category 'Debug'
 export def health [] {
@@ -41,16 +37,13 @@ export def pr [revset: string = @- # The jj revset
 
 # Merge into trunk and commit to remotes
 @category  'Remote operations'
-export def trunk [revset: string = @- # The jj revset
-] {
+export def trunk [] {
   # Updating other bookmarks tends to reset checks
   jj bookmark advance main
 
-  jj git push -r ($revset) --remote flake-mirror --bookmark main
+  jj git push --remote flake-mirror --bookmark main
 
-  # jj git push -r ($revset) --remote tngl-mirror --bookmark main
-
-  jj git push -r ($revset) --remote origin --bookmark main
+  # jj git push --remote tngl-mirror --bookmark main
 
   jj gf
 
@@ -59,6 +52,8 @@ export def trunk [revset: string = @- # The jj revset
   jj git push --deleted --remote flake-mirror
 
   jj git push --deleted --remote origin
+
+  jj git push --remote origin --bookmark main
 }
 
 # Create a snapshotted watcher

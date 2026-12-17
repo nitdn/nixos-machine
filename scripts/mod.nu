@@ -2,4 +2,4 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-export use ./jst.nu
+export module ./jst.nu
