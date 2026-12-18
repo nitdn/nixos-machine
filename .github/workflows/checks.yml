@@ -55,7 +55,6 @@ jobs:
             --flake ".#checks" \
             --flake ".#packages" \
             --systems "x86_64-linux" \
-            --rebuild \
             --refresh \
             --skip-cached \
             --celler-cache elysium:cache-1 \
