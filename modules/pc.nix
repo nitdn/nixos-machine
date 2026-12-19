@@ -56,7 +56,6 @@ in
         enable = true;
       };
       boot.loader.efi.canTouchEfiVariables = lib.mkDefault true;
-      boot.zswap.enable = true;
       boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
       boot.supportedFilesystems = {
         exfat = true;
@@ -144,6 +143,7 @@ in
       users.groups.${username} = { };
 
       documentation.dev.enable = true;
+      documentation.man.cache.enable = true;
       programs.appimage.enable = true;
       programs.appimage.package = pkgs.appimage-run.override {
         extraPkgs = pkgs: [
