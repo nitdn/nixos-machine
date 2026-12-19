@@ -12,7 +12,7 @@ let
     # This will add secrets.yml to the nix store. Use a string with the full
     # path instead if the file should stay out of the store.
     sops.defaultSopsFile = ../secrets/core.yaml;
-    sops.age.keyFile = "/var/lib/sops-nix/key.txt";
+    sops.age.keyFile = "/var/lib/sops-nix/pq-key.txt";
     sops.age.generateKey = true;
   };
 in
