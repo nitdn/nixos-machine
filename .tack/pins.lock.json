@@ -23,9 +23,9 @@
     "type": "github",
     "owner": "mrshmllow",
     "repo": "affinity-nix",
-    "rev": "eceacd7629fc80a344cbb9b569917fdb8a8fe275",
-    "narHash": "sha256-cMHJ/VmyfavX5KscoiMa0rJXagR3wtqu0NIQmyIvvws=",
-    "lastModified": 1796502113,
+    "rev": "a60396dd5056bd222394feabafaf22e7f8cea394",
+    "narHash": "sha256-589F5Wbrso/AW/xkd/0N/xFOw7aR332cpY4nc1RF2vo=",
+    "lastModified": 1797631829,
     "public": true
   },
   "bizhub-225i": {
@@ -56,9 +56,9 @@
     "type": "github",
     "owner": "ipetkov",
     "repo": "crane",
-    "rev": "95e62def851e9d650f0eab63cb4f59a3306e20bd",
-    "narHash": "sha256-zrweT2tXbcWiJMACOhOr2eYFJKVa6g59ouRaZ3BS5Do=",
-    "lastModified": 1794962885
+    "rev": "5b11710bb76ad7a97764dc630775a89d34d8c019",
+    "narHash": "sha256-YWX0RjFUUEPLpV0YAtHc9YNWkcR8Y7RDJ97E5Dmo5gE=",
+    "lastModified": 1796168165
   },
   "default": {
     "type": "github",
@@ -118,9 +118,9 @@
     "type": "github",
     "owner": "schembriaiden",
     "repo": "helium-browser-nix-flake",
-    "rev": "5a81ab60290a382abe2cd0d2c2e790facce02b99",
-    "narHash": "sha256-VgDrPUfRdtx7UpoYXPK8xEobi+NBKMQFDYopXfyLO2Y=",
-    "lastModified": 1797484884,
+    "rev": "4166bc4dcc5468aace6e279b5b90fe3765e204d0",
+    "narHash": "sha256-JF1ecclZ4c9Ttkzw7O7Ne+NZGm2C74OaVBpD+dgXxaU=",
+    "lastModified": 1797655202,
     "public": true
   },
   "inshellah": {
@@ -136,9 +136,9 @@
     "type": "github",
     "owner": "microvm-nix",
     "repo": "microvm.nix",
-    "rev": "c6b40aba8af7524390a4010e403786e6215ac9e6",
-    "narHash": "sha256-z6iS3gawT+X1deq0xGuvsC/CPSCrfWxQ0pFCUDlQHuU=",
-    "lastModified": 1797352853,
+    "rev": "030f2256cafaefee7b3545829b563a4ac86244dc",
+    "narHash": "sha256-H2MTAnCg0ecyRrriZ/UvtreedaiS6qh+MiV72o62284=",
+    "lastModified": 1797609489,
     "public": true
   },
   "nix-fast-build": {
