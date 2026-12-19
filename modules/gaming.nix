@@ -9,6 +9,7 @@
   ...
 }:
 let
+  fps_delta = 3;
   firewallRules = _: {
     networking.firewall.allowedTCPPorts = [ ];
     networking.firewall.allowedUDPPorts = [
@@ -62,7 +63,6 @@ in
         ];
         programs.steam.package = pkgs.steam.override {
           extraEnv = {
-            MANGOHUD = true;
             OBS_VKCAPTURE = true;
             RADV_TEX_ANISO = 16;
           };
@@ -99,7 +99,7 @@ in
         };
         environment.systemPackages = lib.mkIf cfg.enable [
           pkgs.mangohud
-          pkgs.mangojuice
+          pkgs.goverlay
           pkgs.easyeffects
           # pkgs.lutris
           pkgs.umu-launcher
@@ -117,8 +117,14 @@ in
     };
     tjmaxxer =
       { pkgs, config, ... }:
+      let
+        fps = 165;
+      in
       {
         imports = [ inputs.steam-presence.nixosModules.steam-presence ];
+        environment.variables = {
+          MANGOHUD_CONFIG = "fps_limit=${fps - fps_delta |> lib.toString}";
+        };
         programs.steam = {
           presence = {
             enable = true;

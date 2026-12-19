@@ -103,4 +103,3 @@ type = "fetch"
 
 [tack]
 recomposable = true
-fetch_mode = "build"
