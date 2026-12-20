@@ -3,4 +3,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 load
-watch .tack/pins.lock.json secrets/core.yaml
+
+NIX_CONFIG="extra-experimental-features = pipe-operators"

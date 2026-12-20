@@ -60,6 +60,7 @@ url = "github:nix-community/nix-index-database"
 
 [inputs.nixpkgs]
 url = "np:nixos-26.11"
+fetch_mode = "eval"
 
 [inputs.sops-nix]
 url = "github:Mic92/sops-nix"
@@ -103,3 +104,4 @@ type = "fetch"
 
 [tack]
 recomposable = true
+fetch_mode = "build"

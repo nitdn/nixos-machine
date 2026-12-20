@@ -22,6 +22,9 @@ in
       hardware.facter.reportPath = ./facter.json;
       boot.extraModulePackages = [ zenergy ];
       hardware.ckb-next.enable = true;
+      wrappers.umbriel = {
+        settings.general.autostart = [ "ckb-next -b" ];
+      };
       services.hardware.openrgb = {
         enable = true;
         package = pkgs.openrgb-with-all-plugins;

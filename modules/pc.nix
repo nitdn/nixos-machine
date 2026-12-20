@@ -143,7 +143,10 @@ in
       users.groups.${username} = { };
 
       documentation.dev.enable = true;
-      documentation.man.cache.enable = true;
+      documentation.man.cache = {
+        enable = true;
+        generateAtRuntime = true;
+      };
       programs.appimage.enable = true;
       programs.appimage.package = pkgs.appimage-run.override {
         extraPkgs = pkgs: [

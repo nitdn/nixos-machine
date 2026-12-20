@@ -12,9 +12,10 @@
     {
       devShells.default = pkgs.mkShell {
         TACK_NIX_CONF_TOKENS = "1";
+        EDITOR = "nvim";
         packages =
           lib.attrValues {
-            inherit (config.packages) jujutsu-pc tack;
+            inherit (config.packages) jujutsu-pc tack nvim-baseline;
             inherit (pkgs)
               dix
               github-cli

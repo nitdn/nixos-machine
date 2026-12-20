@@ -16,16 +16,10 @@ in
   flake = {
     modules.nixos.pc = { pkgs, ... }: {
       wrappers.kakoune-pc = {
-        enable = true;
       };
       environment.systemPackages = [
         pkgs.kdePackages.kate # Needed for text editor support
       ];
-      environment.variables = {
-        EDITOR = "kak";
-        VISUAL = "kak";
-        PAGER = "kak -ro -e 'rmhl global/number-lines_-relative'";
-      };
     };
     modules.nixos.lightMode = { pkgs, ... }: {
       wrappers.kakoune-pc.plugins = [

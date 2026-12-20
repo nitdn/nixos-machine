@@ -10,6 +10,7 @@
     in
     {
       nix.package = lix;
+
     };
   flake.modules.nixos.homelab =
     { pkgs, ... }:
