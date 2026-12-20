@@ -14,6 +14,7 @@ _: {
       services.technitium-dns-server = {
         enable = true;
         openFirewall = true;
+        firewallTCPPorts = [ 53 ];
       };
       systemd.services.technitium-dns-server.serviceConfig.RuntimeDirectory = "technitium";
       services.postgresql = {

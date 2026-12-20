@@ -2,7 +2,9 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-# Network policy for the runner container: NAT out, no LAN, only Caddy on the host.
+# Network policy for the runner container: NAT out, no LAN.
+# The container's source address is never 127.0.0.1, so host services bound to
+# localhost are unreachable from it without any extra input rules.
 _: {
   flake.modules.nixos.homelab =
     { config, ... }:
@@ -19,15 +21,13 @@ _: {
         # Use "ve-*" when using nftables instead of iptables
         internalInterfaces = [ "ve-*" ];
         externalInterface = "enp0*";
-        # Lazy IPv6 connectivity for the container
         enableIPv6 = true;
       };
 
       networking.nftables.tables = {
-        # NAT above only masquerades out of bond0. Tailnet traffic leaves through
-        # tailscale0, and without this the container's private source address goes
-        # onto the tailnet un-NATed, so replies never come back (this also breaks
-        # MagicDNS at 100.100.100.100).
+        # NAT above only masquerades out of the external interface. Tailnet
+        # traffic leaves through tailscale0 and needs its own masquerade, or
+        # replies never come back (this also breaks MagicDNS at 100.100.100.100).
         forgejo-runner-nat = {
           family = "inet";
           content = ''
@@ -38,10 +38,8 @@ _: {
           '';
         };
 
-        # Jobs may use the internet and the tailnet but not the local network:
-        # no router admin pages, printers, or other LAN hosts. Tailscale's
-        # 100.64.0.0/10 is deliberately not listed. Runs before the firewall's
-        # own forward chain, so it holds whether or not filterForward is on.
+        # Internet and tailnet are fine, the local network is not.
+        # Tailscale's 100.64.0.0/10 is deliberately not listed.
         forgejo-runner-egress = {
           family = "inet";
           content = ''
@@ -53,37 +51,12 @@ _: {
         };
       };
 
-      # Tailnet traffic is routed through the host to tailscale0, so it hits
-      # the forward hook instead of the input hook. Forward filtering is off
-      # today, but keep the rule so enabling it later cannot lock the runner
-      # out of MagicDNS or the services it resolves.
+      # Only needed if forward filtering is ever enabled.
       networking.firewall.extraForwardRules = ''
         iifname "${runnerIf}" oifname "${tailscale0}" accept comment "forgejo-runner tailnet"
       '';
 
-      # The runner may only reach the host's own Caddy listeners. Everything else
-      # the host listens on (sshd, Forgejo's :3000, Garage, DNS admin UI, ...) is
-      # rejected. This has to run before the firewall's input chain: extraInputRules
-      # is evaluated after the allowed-ports list, so a reject there never sees
-      # ports that are open on all interfaces (sshd on :22). ICMP stays open so
-      # IPv6 neighbour discovery on the veth keeps working. Tailnet services are
-      # reached by forwarding through tailscale0, not through these rules.
-      networking.nftables.tables.forgejo-runner-input = {
-        family = "inet";
-        content = ''
-          chain input {
-            type filter hook input priority filter - 1; policy accept;
-            iifname "${runnerIf}" ct state established,related accept
-            iifname "${runnerIf}" meta l4proto { icmp, ipv6-icmp } accept
-            iifname "${runnerIf}" tcp dport { 443, 8443 } accept
-            iifname "${runnerIf}" reject comment "forgejo-runner: nothing else on the host"
-          }
-        '';
-      };
-      # 8443 is not open on the firewall's own interfaces; the table above lets it
-      # through its hook, and this lets it through the firewall's.
-      networking.firewall.extraInputRules = ''
-        iifname "${runnerIf}" tcp dport 8443 accept comment "forgejo-runner to caddy"
-      '';
+      # Caddy's 8443 is not open globally; open it for the runner veth only.
+      networking.firewall.interfaces."${runnerIf}".allowedTCPPorts = [ 8443 ];
     };
 }

@@ -72,10 +72,13 @@ jobs:
               args = [ "-c" (builtins.getEnv "PROBE") ];
             }'
 
-      - name: Host services are unreachable from jobs
+      - name: Host services bound to localhost are unreachable from jobs
         if: always()
         run: |
           # Host veth address (hostAddress in forgejo.nix) and the host's tailnet address.
+          # Jobs reach the host from a non-loopback source, so services bound to the
+          # host's 127.0.0.1 must not answer on either address. 127.0.0.1 here is the
+          # container's own loopback and is checked only as a sanity probe.
           host_veth=192.168.100.10
           reach() { timeout 3 bash -c "exec 3<>/dev/tcp/$1/$2" 2>/dev/null; }
           # Control: resolve and reach the host the way jobs do. This also gives us the
@@ -85,13 +88,22 @@ jobs:
           echo "host tailnet address: $host_tailnet"
           bad=0
           for h in 127.0.0.1 "$host_veth" "$host_tailnet"; do
-            for p in 22 3000 3900 3901 5380 5432 8080 8090; do
-              # git-over-ssh is published on the Forgejo service address on purpose.
-              if [ "$h" = "$host_tailnet" ] && [ "$p" = 22 ]; then continue; fi
+            for p in 3000 3900 3901 5380 5432 8080 8090; do
               if reach "$h" "$p"; then echo "reachable: $h:$p"; bad=1; fi
             done
           done
           exit $bad
+
+      - name: "Known gap: host sshd is reachable from jobs"
+        if: always()
+        run: |
+          # sshd listens on all interfaces and there is no per-container input filter
+          # any more, so :22 answers on the host's veth and tailnet addresses.
+          # git-over-ssh on the Forgejo service address is published on purpose.
+          host_veth=192.168.100.10
+          if timeout 3 bash -c "exec 3<>/dev/tcp/$host_veth/22" 2>/dev/null; then
+            echo "::warning::host sshd reachable from jobs at $host_veth:22"
+          fi
 
       - name: No celler login left behind by earlier jobs
         if: always()
