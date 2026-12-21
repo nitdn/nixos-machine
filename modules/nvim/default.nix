@@ -14,6 +14,10 @@ _: {
         # plugins which are loaded at startup ...
         nvim-lspconfig # ships ready-made configs for each server
         mini-nvim
+        (nvim-treesitter.withPlugins (p: [
+          p.nu
+          p.nix
+        ])) # nushell parser + queries
       ];
       specs.lazy = {
         lazy = true;

@@ -36,7 +36,7 @@ in
       in
       {
         imports = [ wlib.wrapperModules.nushell ];
-        "config.nu".content = ''
+        "config.nu".content = /* nu */ ''
           source ${zoxide-nushell}
           alias y = yazi
 

@@ -28,7 +28,8 @@ vim.lsp.config("nixd", {
       },
       options = {
         nixos = {
-          expr = '(builtins.getFlake "' .. vim.fn.getcwd() .. '").nixosConfigurations.tjmaxxer.options',
+          expr = '(builtins.getFlake "' ..
+          vim.fn.getcwd() .. '").nixosConfigurations.tjmaxxer.options',
         },
         flake_parts = {
           expr = '(builtins.getFlake "' .. vim.fn.getcwd() .. '").debug.options',
@@ -42,4 +43,4 @@ vim.lsp.config("nixd", {
   },
 })
 
-vim.lsp.enable({ "lua_ls", "nixd", "nushell" })
+vim.lsp.enable({ "lua_ls", "nixd", "nushell", "jsonls", "taplo", "yamlls" })

@@ -5,6 +5,8 @@
 -- Order matters: options sets the leader, which keymaps and mini rely on.
 require("user.options")
 require("user.lsp")
+require("user.treesitter")
+require("user.filetypes")
 require("user.mini")
 require("user.keymaps")
 require("user.diagnostics")
