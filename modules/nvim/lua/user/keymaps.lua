@@ -2,14 +2,14 @@
 --
 -- SPDX-License-Identifier: GPL-3.0-or-later
 
-vim.keymap.set("n", "<leader>f", function()
-  vim.lsp.buf.format({ async = true })
+vim.keymap.set({ "n", "x" }, "<leader>f", function()
+  require("conform").format({ async = true, lsp_format = "fallback" })
 end, { desc = "Format buffer" })
 
 -- LSP group (<leader>l)
 -- Alias Neovim's built-in gr* defaults (remap = true so they resolve)
 local builtin = {
-  { "a", "gra", "Code action", { "n", "x" } },
+  { "a", "gra", "Code action",          { "n", "x" } },
   { "r", "grn", "Rename symbol" },
   { "R", "grr", "References" },
   { "i", "gri", "Go to implementation" },
@@ -25,7 +25,7 @@ vim.keymap.set("n", "<leader>lh", vim.lsp.buf.hover, { desc = "Hover docs" })
 vim.keymap.set("n", "<leader>ls", vim.lsp.buf.signature_help, { desc = "Signature help" })
 vim.keymap.set("n", "<leader>ld", vim.lsp.buf.definition, { desc = "Go to definition" })
 vim.keymap.set("n", "<leader>lD", vim.lsp.buf.declaration, { desc = "Go to declaration" })
-vim.keymap.set("n", "<leader>lf", function()
-  vim.lsp.buf.format({ async = true })
+vim.keymap.set({ "n", "x" }, "<leader>lf", function()
+  require("conform").format({ async = true, lsp_format = "fallback" })
 end, { desc = "Format buffer" })
 vim.keymap.set("n", "<leader>ll", "<cmd>checkhealth vim.lsp<cr>", { desc = "LSP health" })
