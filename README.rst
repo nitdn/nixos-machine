@@ -8,71 +8,43 @@ Whats even happening here?
 
 So I have around :math:`3` machines and they are as follows:
 
-#. / tjmaxxer: My gaming beast. It hits :math:`T_{j}`\ Max in no time.
+#. 
 
-   - No relation to TJ Maxx stores
+   tjmaxxer
+      My gaming beast. It hits :math:`T_{j}`\ Max in no time.
 
-   - Uses systemd-repart (brokey) for partitioning
+      - No relation to TJ Maxx stores
 
-   - Uses systemd-homed (brokey) for users
+      - Uses systemd-homed (brokey) for users
 
-#. / disko-elysium: Very old very bad laptop.
+#. 
 
-   - Uses disko for partitioning
+   disko-elysium
+      Very old very bad laptop.
 
-     - Will not do that anymore disko is kinda mid lol
+      - It is straight up my homelab now
 
-   - It plays Team Fortress 2 now
+#. 
 
-#. / msi-colgate: Got this built in a shop
+   msi-colgate
+      Got this built in a shop
 
-   - Probably got fleeced
+      - Probably got fleeced
 
-   - How will I ever acquire more DDR4 ram
+      - How will I ever acquire more DDR4 ram
 
-   - It is my workhorse
-
-#. / vps01: This **was** a very cheap VPS I rented for a year because
-   paying for Adguard is stupid. It is actually like 4x as costly as
-   Adguard.
-
-   - **Ran** a lot of tools like:
-
-     #. Dolibarr
-
-     #. Blocky
-
-     #. Paperless-NG
-
-     #. Searx-NG
-
-     #. An entire glue DNS server
-
-   - Also used disko for partitioning
-
-     - And facter for hardware discovery
-
-       - but now everything uses facter because I hate my life
+      - It is my workhorse
 
 There are also a few packages, I will put them here:
 
-#. / bizhub-225i-ppds: Classic printer stuff, only packages for two
-   distros so we just extract the binaries and autopatch them.
+#. 
 
-#. / epson-l3212: So for some reason, Epson didn’t put them on foomatic
-   yet. I tried another model that did exist on foomatic, but the print
-   quality is bad.
-
-   - Fortunately this one is a ‘src-build” package so nixpkgs can
-     actually build it directly. However theres a bit of copying files
-     around which I couldn’t figure out myself so I just stole a similar
-     foomatic package.
-
-   - / Why didn’t you just override that package?: Seemed like too much
-     work, a lot of fields changed
+   bizhub-225i-ppds
+      Classic printer stuff, only packages for two distros so we just
+      extract the binaries and autopatch them.
 
 There’s also a slightly bizarre devShell that consists solely of stuff I
-need to set up the ``$EDITOR``, and some scripts.
+need to set up the ``$VISUAL``, and some scripts.
 
 One thing you will notice that every machine seems to be on its own set
 of tools. This is deliberate, as I don’t really know how each of them

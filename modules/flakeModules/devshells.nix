@@ -10,9 +10,10 @@
       ...
     }:
     {
-      devShells.default = pkgs.mkShell {
+      devShells.default = pkgs.mkShell (finalAttrs: {
         TACK_NIX_CONF_TOKENS = "1";
-        EDITOR = "nvim";
+        VISUAL = "nvim";
+        SOPS_EDITOR = finalAttrs.VISUAL;
         packages =
           lib.attrValues {
             inherit (config.packages) jujutsu-pc tack nvim-baseline;
@@ -36,6 +37,6 @@
               ;
           }
           ++ lib.attrValues config.treefmt.build.programs;
-      };
+      });
     };
 }

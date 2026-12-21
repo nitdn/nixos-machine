@@ -26,7 +26,7 @@ There are also a few packages, I will put them here:
     so we just extract the binaries and autopatch them.
 
 There's also a slightly bizarre devShell that consists solely of stuff I need to
-set up the `$EDITOR`, and some scripts.
+set up the `$VISUAL`, and some scripts.
 
 One thing you will notice that every machine seems to be on its own set of
 tools. This is deliberate, as I don't really know how each of them fare.
