@@ -4,4 +4,6 @@
 
 load
 
+watch .
+
 NIX_CONFIG="extra-experimental-features = pipe-operators"
