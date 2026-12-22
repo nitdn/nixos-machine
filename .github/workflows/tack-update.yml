@@ -1,0 +1,72 @@
+# SPDX-FileCopyrightText: 2026 Nitesh Kumar Debnath <nitkdnath@gmail.com>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+name: tack-update
+on:
+  schedule:
+    - cron: "0 4 * * *" # 04:00 every day
+      timezone: "Asia/Kolkata"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  update:
+    name: Update tack pins
+    runs-on: ubuntu-latest
+    environment: create-lock-pr
+    steps:
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        id: app-token
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
+
+      - name: Update pins and resolver
+        id: changelog
+        shell: bash
+        run: |
+          tack() {
+            local rev
+            rev=$(jq -er 'first(.. | objects | select(.owner? == "manic-systems" and .repo? == "tack") | .rev)' "${TACK_DIR:-.tack}/pins.lock.json")
+            nix run "github:manic-systems/tack/$rev" -- "$@"
+          }
+          log="$RUNNER_TEMP/changelog.txt"
+          tack look --verbose | sed -E 's/\x1b\[[0-9;]*m//g; s/@/(at)/g; s/#([0-9]+)/PR \1/g' > "$log"
+          tack update
+          tack init --resolver
+
+          delim="EOF_$(openssl rand -hex 16)"
+          {
+            echo "body<<$delim"
+            echo '~~~'
+            head -c 60000 "$log"
+            echo
+            echo '~~~'
+            echo "$delim"
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with: # zizmor: ignore[superfluous-actions]
+          token: ${{ steps.app-token.outputs.token }}
+          branch: automated/tack-update
+          title: "chore: update tack pins"
+          commit-message: |
+            chore: update tack pins
+
+            ${{ steps.changelog.outputs.body }}
+          body: ${{ steps.changelog.outputs.body }}

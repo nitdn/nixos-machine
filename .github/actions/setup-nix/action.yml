@@ -27,7 +27,7 @@ runs:
         version: unstable
         ping: cache.curlew-rankine.ts.net
     - name: Install Nix
-      uses: NixOS/nix-installer-action@525a109640dd0e2661aece85cabc342927c86c4e
+      uses: NixOS/nix-installer-action@525a109640dd0e2661aece85cabc342927c86c4e # v1.1.0
       with:
         extra-conf: >
           build-dir = /nix/build
