@@ -47,9 +47,9 @@
     "type": "github",
     "owner": "celler-cache",
     "repo": "celler",
-    "rev": "55d34a93b33fde7077003acd481d41a831acf161",
-    "narHash": "sha256-zIuGPJcB/jpB24T6sDqKW3GvaWaC2wNf09LhRgIemcM=",
-    "lastModified": 1797549308,
+    "rev": "fee40bde996f0651836ca6dcbfd3e0ee9f9386ad",
+    "narHash": "sha256-xVUv+0h043AKEki0PskRiPjZrXzvfx+7IZM70FCENWc=",
+    "lastModified": 1797867002,
     "public": true
   },
   "crane": {
@@ -127,9 +127,9 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "inshellah",
-    "rev": "57f5f704ed74c015bf1de1aad362e4b2962a3145",
-    "narHash": "sha256-jbFVHGu/tAi0AArVSLh76hBamDOgLZ7RQQA6AG6xoeM=",
-    "lastModified": 1795426402,
+    "rev": "0126043a57e1c988b8b35fd441ebe6420b104dc3",
+    "narHash": "sha256-iK83TC9OfBOhOFYFqbSJCQ/vusGEc36ywD4iYL3P/jE=",
+    "lastModified": 1797868720,
     "public": true
   },
   "microvm": {
@@ -169,10 +169,10 @@
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.3145.278fc0985ac9/nixexprs.tar.zst?lastModified=1797719385&rev=278fc0985ac9e8660f513971a9192699f0b63dd1",
-    "rev": "278fc0985ac9e8660f513971a9192699f0b63dd1",
-    "narHash": "sha256-OOOkS9mSubA41I+7frMerCJFGCvuxqoJ3x1J+IakMqg=",
-    "lastModified": 1797719385
+    "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.3221.1fbe61b5b277/nixexprs.tar.zst?lastModified=1797808816&rev=1fbe61b5b2777efca71359c92e61e1a638760997",
+    "rev": "1fbe61b5b2777efca71359c92e61e1a638760997",
+    "narHash": "sha256-KIei5/P2qnEPGGAy4bjNXmIv9kI39Ew7CAYHNIibMdo=",
+    "lastModified": 1797808816
   },
   "rust-analyzer": {
     "type": "github",
@@ -204,9 +204,9 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "tack",
-    "rev": "9c920dc8906f9601065ee43f28672a4c16635b70",
-    "narHash": "sha256-U/CPLXRS5vsNLKGJz1OxwtF5lL1FtoL8Z7S4/agvSRU=",
-    "lastModified": 1797781091,
+    "rev": "1b6636b17927411eb72786824c9af72eccc380fc",
+    "narHash": "sha256-t7rEsteYsjubqro0/5aRFT97Ny4NQu4LDlp8VP88oLs=",
+    "lastModified": 1797867960,
     "public": true
   },
   "treefmt-nix": {
