@@ -35,10 +35,16 @@ jobs:
           persist-credentials: false
 
       - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
+        with:
+          extra_nix_config: |
+            extra-substituters = https://cache.manic.systems
+            extra-trusted-public-keys = cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s=
 
       - name: Update pins and resolver
         id: changelog
         shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           tack() {
             local rev
