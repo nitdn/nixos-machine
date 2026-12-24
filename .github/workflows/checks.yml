@@ -54,8 +54,6 @@ jobs:
             --flake ".#checks" \
             --flake ".#packages" \
             --systems "x86_64-linux" \
-            --refresh \
-            --skip-cached \
             --celler-cache elysium:cache-1 \
             --push-build-closure \
             --option extra-experimental-features pipe-operators \

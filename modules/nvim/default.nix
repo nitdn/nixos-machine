@@ -5,9 +5,7 @@ _: {
   flake.wrappers.nvim-baseline =
     {
       wlib,
-      config,
       pkgs,
-      lib,
       ...
     }:
     {

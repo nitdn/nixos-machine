@@ -69,6 +69,7 @@ jobs:
       - uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with: # zizmor: ignore[superfluous-actions]
           token: ${{ steps.app-token.outputs.token }}
+          sign-commits: true
           branch: automated/tack-update
           title: "chore: update tack pins"
           commit-message: |
