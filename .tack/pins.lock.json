@@ -38,9 +38,9 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "cade",
-    "rev": "caa3270be0f682d6a5518155c280e493a4e327af",
-    "narHash": "sha256-UolrJLzJ4V/rM19fcsq6pra86emS5S+y7Ilh5AIGh6Q=",
-    "lastModified": 1797412638,
+    "rev": "52dfcdb496a54331feaf6bbd6d51a21a907a2d43",
+    "narHash": "sha256-as1rWuUWazYZ3j2KMenybq2WhAbW8rTuloSJ7vIj8I0=",
+    "lastModified": 1798017362,
     "public": true
   },
   "celler": {
@@ -204,9 +204,9 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "tack",
-    "rev": "1b6636b17927411eb72786824c9af72eccc380fc",
-    "narHash": "sha256-t7rEsteYsjubqro0/5aRFT97Ny4NQu4LDlp8VP88oLs=",
-    "lastModified": 1797867960,
+    "rev": "8ba4e3b070cd9fdbf86cb5f262159a38121b2dc2",
+    "narHash": "sha256-yZVYImOOEbgE+R0eVZ8Jo6p0sXH6d8xzPOUE+qi5kZI=",
+    "lastModified": 1798073937,
     "public": true
   },
   "treefmt-nix": {
