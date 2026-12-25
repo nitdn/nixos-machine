@@ -7,20 +7,54 @@ on:
   schedule:
     - cron: "0 4 * * *" # 04:00 every day
       timezone: "Asia/Kolkata"
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: ${{ github.workflow }}
-  cancel-in-progress: true
-
 jobs:
+  check:
+    name: Check whether to update
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ${{ github.workflow }}-check-${{ github.event_name }}
+      cancel-in-progress: true
+    permissions:
+      pull-requests: read # find the open update PR and check its commit authorsll-requests: read
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          run=true
+          pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --head automated/tack-update \
+            --state open --json number --jq '.[0].number // empty')
+          if [[ -z $pr ]]; then
+            # pushes only refresh an existing PR
+            if [[ $EVENT == push ]]; then run=false; fi
+          elif [[ $EVENT != workflow_dispatch ]]; then
+            # leave the branch alone if a person has committed to it
+            others=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$pr/commits" \
+              --jq '.[] | select(.author.type != "Bot") | .sha')
+            if [[ -n $others ]]; then run=false; fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
   update:
     name: Update tack pins
+    needs: check
+    if: needs.check.outputs.run == 'true'
     runs-on: ubuntu-latest
     environment: create-lock-pr
+    concurrency:
+      group: ${{ github.workflow }}
+      cancel-in-progress: true
     steps:
       - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         id: app-token
