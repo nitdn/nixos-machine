@@ -3,16 +3,8 @@
     "svc:cache": {
       "TCP": {
         "443": {
-          "HTTPS": true
-        }
-      },
-      "Web": {
-        "cache.curlew-rankine.ts.net:443": {
-          "Handlers": {
-            "/": {
-              "Proxy": "http://localhost:8080"
-            }
-          }
+          "TCPForward": "localhost:8080",
+          "TerminateTLS": "cache.curlew-rankine.ts.net"
         }
       }
     },
