@@ -5,6 +5,7 @@
 {
   inputs,
   lib,
+  config, # extraneous check to fail
   ...
 }:
 {

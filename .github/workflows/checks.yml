@@ -55,6 +55,7 @@ jobs:
             --flake ".#packages" \
             --systems "x86_64-linux" \
             --celler-cache elysium:cache-1 \
+            --skip-cached \
             --push-build-closure \
             --option extra-experimental-features pipe-operators \
             --option allow-import-from-derivation false
