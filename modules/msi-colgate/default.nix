@@ -17,6 +17,7 @@ in
     hardware.facter.reportPath = ./facter.json;
     hardware.enableRedistributableFirmware = true;
     hardware.amdgpu.opencl.enable = true;
+    hardware.gpgSmartcards.enable = true;
     services.pcscd.enable = true;
     system.stateVersion = "25.05"; # Did you read the comment?
     networking = {
