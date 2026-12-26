@@ -29,7 +29,7 @@ in
             {
               nativeBuildInputs = [ pkgs.zoxide ];
             }
-            ''
+            /* nu */ ''
               zoxide init nushell --no-cmd > $out
               echo ${lib.strings.escapeShellArg zoxide_completer} >> $out
             '';
@@ -38,6 +38,7 @@ in
         imports = [ wlib.wrapperModules.nushell ];
         "config.nu".content = /* nu */ ''
           source ${zoxide-nushell}
+
           alias y = yazi
 
           $env.config = ($env.config | upsert hooks.env_change.PWD {

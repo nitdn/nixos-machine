@@ -51,6 +51,20 @@ _: {
             # plugins which are not loaded until you vim.cmd.packadd them ...
           ];
         };
+        load_local = {
+          enable = false;
+          data = [ pkgs.vimPlugins.base16-nvim ];
+          config = /* lua */ ''
+            local dev = vim.fn.stdpath("config") -- must contain lua/
+            if vim.uv.fs_stat(dev) then
+              vim.opt.rtp:prepend(dev)
+              local init = dev .. "/init.lua"
+              if vim.uv.fs_stat(init) then
+                dofile(init)
+              end
+            end
+          '';
+        };
       };
       info = {
         values = "for lua";
@@ -70,6 +84,7 @@ _: {
         shfmt # bash, incl. writeShellScript bodies
         tinymist # typst language server
         typstyle # typst formatter
+        tree-sitter
         # lsps, formatters, etc...
       ];
       envDefault = {
@@ -77,5 +92,12 @@ _: {
       };
       settings.config_directory = ./.; # or lib.generators.mkLuaInline "vim.fn.stdpath('config')";
     };
-  flake.modules.nixos.pc = _: { wrappers.nvim-baseline.enable = true; };
+  flake.modules.nixos.pc = _: {
+    wrappers.nvim-baseline.enable = true;
+    environment.sessionVariables = {
+      EDITOR = "nvim";
+      VISUAL = "nvim";
+    };
+
+  };
 }
