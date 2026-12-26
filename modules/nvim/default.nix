@@ -10,24 +10,47 @@ _: {
     }:
     {
       imports = [ wlib.wrapperModules.neovim ];
-      specs.general = with pkgs.vimPlugins; [
-        # plugins which are loaded at startup ...
-        nvim-lspconfig # ships ready-made configs for each server
-        mini-nvim
-        conform-nvim # formatter runner (nufmt etc.)
-        (nvim-treesitter.withPlugins (p: [
-          p.nu
-          p.nix
-          p.json
-          p.toml
-          p.yaml
-        ])) # nushell parser + queries
-      ];
-      specs.lazy = {
-        lazy = true;
-        data = with pkgs.vimPlugins; [
-          # plugins which are not loaded until you vim.cmd.packadd them ...
-        ];
+      # One spec per concern: the plugin(s) in `data`, their Lua in `config`.
+      # Specs run after init.lua unless `before = [ "INIT_MAIN" ]` is set;
+      # `name` + `after`/`before` order specs relative to each other.
+      specs = {
+        lsp = {
+          data = [ pkgs.vimPlugins.nvim-lspconfig ]; # ships ready-made configs for each server
+          config = builtins.readFile ./config/lsp.lua;
+        };
+
+        treesitter = {
+          data = [
+            (pkgs.vimPlugins.nvim-treesitter.withPlugins (p: [
+              p.nu
+              p.nix
+              p.json
+              p.toml
+              p.yaml
+              p.typst
+            ]))
+          ];
+          config = builtins.readFile ./config/treesitter.lua;
+        };
+
+        # named so that extensions (e.g. an ocaml devshell) can run `after` it
+        conform = {
+          name = "conform";
+          data = [ pkgs.vimPlugins.conform-nvim ];
+          config = builtins.readFile ./config/format.lua;
+        };
+
+        mini = {
+          data = [ pkgs.vimPlugins.mini-nvim ];
+          config = builtins.readFile ./config/mini.lua;
+        };
+
+        lazy = {
+          lazy = true;
+          data = with pkgs.vimPlugins; [
+            # plugins which are not loaded until you vim.cmd.packadd them ...
+          ];
+        };
       };
       info = {
         values = "for lua";
