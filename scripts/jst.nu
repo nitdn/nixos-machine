@@ -38,22 +38,13 @@ export def pr [revset: string = @- # The jj revset
 # Merge into trunk and commit to remotes
 @category  'Remote operations'
 export def trunk [] {
-  # Updating other bookmarks tends to reset checks
-  jj bookmark advance main
-
-  jj git push --remote flake-mirror --bookmark main
-
-  # jj git push --remote tngl-mirror --bookmark main
+  jj git push --remote *-mirror --bookmark main
 
   jj gf
 
-  # jj git push --deleted --remote tngl-mirror
+  jj git push --deleted --remote *
 
-  jj git push --deleted --remote flake-mirror
-
-  jj git push --deleted --remote origin
-
-  jj git push --remote origin --bookmark main
+  jj git push
 }
 
 # Create a snapshotted watcher
