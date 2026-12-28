@@ -38,11 +38,11 @@ export def pr [revset: string = @- # The jj revset
 # Merge into trunk and commit to remotes
 @category  'Remote operations'
 export def trunk [] {
-  jj git push --remote *-mirror --bookmark main
+  jj git push --remote "*-mirror" --bookmark main
 
   jj gf
 
-  jj git push --deleted --remote *
+  jj git push --deleted --remote "*"
 
   jj git push
 }
