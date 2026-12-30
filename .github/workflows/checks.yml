@@ -35,6 +35,11 @@ jobs:
         with:
           ts-oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           ts-audience: ${{ secrets.TS_AUDIENCE }}
+      - name: Restore and save Nix store
+        uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
+        with:
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('**/flake.lock') }}
+          restore-prefixes-first-match: nix-${{ runner.os }}-
       - name: Ping binary cache
         continue-on-error: true
         run: |
@@ -51,6 +56,8 @@ jobs:
           for output in devShells checks packages; do
             nix-fast-build \
               --flake ".#${output}" \
+              --eval-workers 8 \
+              --max-jobs 8 \
               --skip-cached \
               --push-build-closure \
               --celler-cache elysium:cache-1 \
@@ -65,6 +72,8 @@ jobs:
           nix-fast-build \
             --flake ".#nixosConfigurations" \
             --select "cfgs: builtins.mapAttrs (_: c: c.config.system.build.toplevel) cfgs" \
+            --eval-workers 8 \
+            --max-jobs 8 \
             --skip-cached \
             --push-build-closure \
             --celler-cache elysium:cache-1 \
