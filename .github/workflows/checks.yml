@@ -51,7 +51,6 @@ jobs:
           for output in devShells checks packages; do
             nix-fast-build \
               --flake ".#${output}" \
-              --systems "x86_64-linux" \
               --skip-cached \
               --push-build-closure \
               --celler-cache elysium:cache-1 \
@@ -66,7 +65,6 @@ jobs:
           nix-fast-build \
             --flake ".#nixosConfigurations" \
             --select "cfgs: builtins.mapAttrs (_: c: c.config.system.build.toplevel) cfgs" \
-            --systems "x86_64-linux" \
             --skip-cached \
             --push-build-closure \
             --celler-cache elysium:cache-1 \

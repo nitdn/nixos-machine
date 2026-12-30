@@ -27,10 +27,19 @@ runs:
         version: unstable
         ping: cache.curlew-rankine.ts.net
     - name: Install Nix
-      uses: samueldr/lix-gha-installer-action@38852f089fdd2f5aabeec42c59c8d180bb8a15e9 # latest
+      uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
       with:
+        github_access_token: ${{ github.token }}
         extra_nix_config: >
+          build-dir = /nix/build
+
           allow-import-from-derivation = false
+
+          connect-timeout = 5
+
+          fallback = true
+
+          accept-flake-config = false
 
           extra-substituters =
           https://cache.manic.systems/
@@ -45,4 +54,4 @@ runs:
           cache.forall.systems:5PmD7QO4MSF8YgyRZtkSGXRDo96H3bybIf2SsQh8ScI=
           cache-1:RcZktvtIEXmBcRCaE0SfZziL5OmR153UJHJXf5I+euA=
 
-          extra-experimental-features = pipe-operator nix-command flakes
+          extra-experimental-features = pipe-operators nix-command flakes
