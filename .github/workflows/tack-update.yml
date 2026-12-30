@@ -13,7 +13,6 @@ on:
 
 permissions:
   contents: read
-  id-token: write # OIDC token is built from the github actions anyway
 
 jobs:
   check:
@@ -53,6 +52,9 @@ jobs:
     if: needs.check.outputs.run == 'true'
     runs-on: ubuntu-latest
     environment: cachix
+    permissions:
+      contents: read
+      id-token: write # OIDC token for the Tailscale GitHub Action
     concurrency:
       group: ${{ github.workflow }}
       cancel-in-progress: true

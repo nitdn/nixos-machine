@@ -4,9 +4,8 @@
 
 _: {
   perSystem =
-    { pkgs, config, ... }:
+    { pkgs, ... }:
     let
-      inherit (config) devShells;
 
       reuse = pkgs.testers.runCommand {
         name = "reuse-lint";
@@ -20,7 +19,7 @@ _: {
       };
     in
     {
-      checks = devShells // {
+      checks = {
         inherit reuse;
       };
     };

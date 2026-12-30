@@ -5,7 +5,7 @@
     "cade": "github:manic-systems/cade/",
     "celler": "github:celler-cache/celler",
     "flake-parts": "github:hercules-ci/flake-parts",
-    "freshrss-af-readability": "github:Niehztog/freshrss-af-readability",
+    "freshrss-af-readability-src": "github:Niehztog/freshrss-af-readability",
     "helium-browser": "github:schembriaiden/helium-browser-nix-flake",
     "inshellah": "github:manic-systems/inshellah/",
     "microvm": "github:microvm-nix/microvm.nix",
@@ -93,7 +93,7 @@
     "narHash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU=",
     "lastModified": 1794427683
   },
-  "freshrss-af-readability": {
+  "freshrss-af-readability-src": {
     "type": "github",
     "owner": "Niehztog",
     "repo": "freshrss-af-readability",

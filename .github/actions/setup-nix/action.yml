@@ -27,15 +27,9 @@ runs:
         version: unstable
         ping: cache.curlew-rankine.ts.net
     - name: Install Nix
-      uses: NixOS/nix-installer-action@525a109640dd0e2661aece85cabc342927c86c4e # v1.1.0
+      uses: samueldr/lix-gha-installer-action@38852f089fdd2f5aabeec42c59c8d180bb8a15e9 # latest
       with:
-        extra-conf: >
-          build-dir = /nix/build
-
-          keep-env-derivations = true
-
-          keep-outputs = true
-
+        extra_nix_config: >
           allow-import-from-derivation = false
 
           extra-substituters =
@@ -51,4 +45,4 @@ runs:
           cache.forall.systems:5PmD7QO4MSF8YgyRZtkSGXRDo96H3bybIf2SsQh8ScI=
           cache-1:RcZktvtIEXmBcRCaE0SfZziL5OmR153UJHJXf5I+euA=
 
-          extra-experimental-features = pipe-operators nix-command flakes
+          extra-experimental-features = pipe-operator nix-command flakes

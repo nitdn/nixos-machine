@@ -64,5 +64,7 @@ stdenv.mkDerivation {
       license = [
         licenses.unfree
       ];
+      platforms = lib.platforms.linux;
+      sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
     };
 }

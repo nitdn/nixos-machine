@@ -13,7 +13,8 @@ let
   inherit (config.meta) username;
   inherit (config.flake) wrappers;
   nixosModules = config.flake.modules.nixos;
-  flakeInputs = inputs._meta |> lib.filterAttrs (_name: value: value.type != "fixed");
+  flakeInputs =
+    inputs._meta |> lib.filterAttrs (name: value: !(lib.hasSuffix "src" name) && value.type != "fixed");
 in
 {
   flake.modules.nixos.readOnlyPkgs = _: {
