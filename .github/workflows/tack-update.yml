@@ -51,7 +51,7 @@ jobs:
     needs: check
     if: needs.check.outputs.run == 'true'
     runs-on: ubuntu-latest
-    environment: create-lock-pr
+    environment: cachix
     concurrency:
       group: ${{ github.workflow }}
       cancel-in-progress: true
