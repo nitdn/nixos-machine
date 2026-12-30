@@ -13,6 +13,10 @@ in
       environment.systemPackages = [
         pkgs.keepassxc
       ];
+      services.oo7 = {
+        enable = true;
+      };
+      services.gnome.gnome-keyring.enable = false;
       systemd.packages = [ pkgs.syncthing ];
       systemd.user.services.syncthing = {
         after = [ "network.target" ];
