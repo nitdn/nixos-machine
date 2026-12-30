@@ -100,6 +100,7 @@ url = "github:Mic92/nix-fast-build"
 [inputs.freshrss-af-readability]
 url = "gh:Niehztog/freshrss-af-readability"
 type = "fetch"
+tag = "{version}"
 
 [tack]
 recomposable = true

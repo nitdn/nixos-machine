@@ -86,7 +86,7 @@ def fast [machine: string@hostnames] {
 
 # Remote deploys
 export def deploy [hostname: string@hostnames # The hostname argument
-  reboot_at: string = "2:00" # When to reboot the system, only applies if --boot is set
+  reboot_at: string = "tomorrow" # When to reboot the system, only applies if --boot is set
   --boot(-b) # Whether to use boot or test
   ] {
   let command = if $boot { "boot" } else { "test" }

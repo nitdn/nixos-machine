@@ -87,9 +87,9 @@
           reddit-image
 
           (freshrss-extensions.buildFreshRssExtension {
-            FreshRssExtUniqueId = "xExtension-af_readability";
-            pname = "xExtension-af_readability";
-            version = "untagged-unstable";
+            FreshRssExtUniqueId = "xExtension-Af_Readability";
+            pname = "xExtension-Af_Readability";
+            inherit (inputs._meta.freshrss-af-readability) version;
             src = inputs.freshrss-af-readability;
           })
         ];

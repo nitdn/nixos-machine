@@ -104,7 +104,9 @@
       "hash": "sha256-p3vNRqH8gqCQORNKUGnge8DhgAgr43h+0LUtIxL6Tic=",
       "outHash": "sha256-ThHSE5b9UN9PuPIJIdAfs6yrvIz2NBsPoMfsG2vN0PI="
     },
-    "public": true
+    "public": true,
+    "tag": "0.9.1",
+    "version": "0.9.1"
   },
   "git-hooks": {
     "type": "github",
