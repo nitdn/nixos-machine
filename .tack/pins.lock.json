@@ -38,9 +38,9 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "cade",
-    "rev": "787c31bfac49ec9b70e12240bf610c57dd8826a5",
-    "narHash": "sha256-STX5QiX/OfjuasrDC9VCLpNW5IGnIthmalIYTJ6EsDs=",
-    "lastModified": 1798605278,
+    "rev": "044c577856766119f266118740c8f545c3b5b10a",
+    "narHash": "sha256-7ttyzaBwOWb/bwhiDzga0zPE8xpfKUZtOHr4ryxmPZk=",
+    "lastModified": 1798622377,
     "public": true
   },
   "celler": {
@@ -72,9 +72,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "fenix",
-    "rev": "ede7beb86fc1342d2d268cff54ca39b382058e11",
-    "narHash": "sha256-fsHtWGlzD4cx1wy2cyavo0f1/ZEitjp9VJBNIRedrRw=",
-    "lastModified": 1796752607
+    "rev": "757b2ac18143970ba45009f8d809ea76bcc59f10",
+    "narHash": "sha256-WL2OgzSqwHhEZ4HJlI2k4GCI8+ibVhZ8uygg5vvNmo0=",
+    "lastModified": 1797947096
   },
   "flake-parts": {
     "type": "github",
@@ -171,18 +171,18 @@
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.3907.2b3e32f383b8/nixexprs.tar.zst?lastModified=1798525466&rev=2b3e32f383b898dd2d63f0133062d3f176925674",
-    "rev": "2b3e32f383b898dd2d63f0133062d3f176925674",
-    "narHash": "sha256-R8AEKfeDXnQgZNCQIV+VvhS2dtKkL83mvrE7DipchAc=",
-    "lastModified": 1798525466
+    "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.3996.02a9f7a576ed/nixexprs.tar.zst?lastModified=1798627441&rev=02a9f7a576edafdffba565cbfd9fabf5996e88f6",
+    "rev": "02a9f7a576edafdffba565cbfd9fabf5996e88f6",
+    "narHash": "sha256-ZaB88LFhlg4gxD0r8PE9dGAxygc0KcbBe0xFvJL1V+I=",
+    "lastModified": 1798627441
   },
   "rust-analyzer": {
     "type": "github",
     "owner": "rust-lang",
     "repo": "rust-analyzer",
-    "rev": "61fcfbf31ffa6a0ae7b9155c6ef9175ad32a0b29",
-    "narHash": "sha256-SDPoRNxnBrBw1m8s3IoezI5m59e18uidfJRKhe3UIOY=",
-    "lastModified": 1796684114
+    "rev": "f7b00e7289dc3bf8fb2674932b902f5429c2246d",
+    "narHash": "sha256-uM4JF0l2TMXZivVPtvyhS+9YV8zVpaEeyaO4CZfBQII=",
+    "lastModified": 1797864150
   },
   "sops-nix": {
     "type": "github",
@@ -206,9 +206,9 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "tack",
-    "rev": "1e4e4decf0a7ce63eaa5987d8d742f1f25155f05",
-    "narHash": "sha256-+gQDWkl4fR7eLwWRKIixNNaC0oUysghLT9Qp5DIqyHk=",
-    "lastModified": 1798094908,
+    "rev": "2741f7199d35ac2faddd8fc74308a0e38a141655",
+    "narHash": "sha256-mUYfI5lbwkV+JiMpxanKvu4cvsJfK4gISxoOIbumCg8=",
+    "lastModified": 1798678734,
     "public": true
   },
   "treefmt-nix": {
@@ -224,9 +224,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-wrapper-modules",
-    "rev": "52f7306ec864dfeb02dca39821d32782b1b37e52",
-    "narHash": "sha256-71bcInF+NSMiYNkYzPLQd66cz1x9EptTAPALkskjSLA=",
-    "lastModified": 1798603320,
+    "rev": "8bc916c2bda85649f10ea5eb27b718bd44b6f736",
+    "narHash": "sha256-iQcUYsNuF3mT8VbXNl1j4ZkbWvcxYzHEzHy0FPS07rU=",
+    "lastModified": 1798693279,
     "public": true
   }
 }
