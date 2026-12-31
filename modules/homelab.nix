@@ -21,7 +21,8 @@ in
       port = 8080;
       username = config.services.cellerd.user;
       domainName = "curlew-rankine.ts.net";
-      hostname = "cache.${domainName}";
+      substituter_name = "cache.${domainName}";
+      hostFqdn = "disko-elysium.${domainName}:2443";
       garage_endpoint = config.services.garage.settings.s3_api.public_endpoint;
     in
     {
@@ -37,14 +38,23 @@ in
         admin unix//run/caddy/admin.sock
       '';
       systemd.services.caddy.serviceConfig.RuntimeDirectory = "caddy";
+      services.caddy.virtualHosts.${hostFqdn} = {
+        extraConfig = /* caddy */ ''
+          reverse_proxy :8080
+        '';
+      };
 
       services.cellerd = {
         enable = true;
         environmentFile = config.sops.secrets.celler-env.path;
         settings = {
           database.url = "postgresql://${username}?host=/run/postgresql";
-          allowed-hosts = [ hostname ];
-          api-endpoint = "https://${hostname}/";
+          allowed-hosts = [
+            substituter_name
+            hostFqdn
+          ];
+          api-endpoint = "https://${hostFqdn}/";
+          substituter-endpoint = "https://${substituter_name}/";
           storage = {
             type = "s3";
             region = "garage";

@@ -40,6 +40,7 @@ jobs:
         with:
           primary-key: nix-${{ runner.os }}-${{ hashFiles('**/flake.lock') }}
           restore-prefixes-first-match: nix-${{ runner.os }}-
+          gc-max-store-size: 2G
       - name: Ping binary cache
         continue-on-error: true
         run: |
@@ -52,7 +53,7 @@ jobs:
           nix profile install \
             .#nix-fast-build \
             .#celler
-          celler login elysium https://cache.curlew-rankine.ts.net
+          celler login elysium https://disko-elysium.curlew-rankine.ts.net:2443
           for output in devShells checks packages; do
             nix-fast-build \
               --flake ".#${output}" \
