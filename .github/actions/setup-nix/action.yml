@@ -27,7 +27,7 @@ runs:
         version: unstable
         ping: cache.curlew-rankine.ts.net
     - name: Install Nix
-      uses: samueldr/lix-gha-installer-action@38852f089fdd2f5aabeec42c59c8d180bb8a15e9 # latest
+      uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
       with:
         github_access_token: ${{ github.token }}
         extra_nix_config: >
@@ -55,7 +55,7 @@ runs:
           cache-1:RcZktvtIEXmBcRCaE0SfZziL5OmR153UJHJXf5I+euA=
 
           extra-experimental-features =
-          pipe-operator
+          pipe-operators
           nix-command flakes
           auto-allocate-uids cgroups
 
