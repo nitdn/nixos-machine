@@ -5,6 +5,7 @@
 {
   lib,
   inputs,
+  withSystem,
   ...
 }:
 let
@@ -19,6 +20,11 @@ in
   # NOTE debug is always true for lsp support
   debug = true;
 
+  flake.modules.nixos.pc = { config, ... }: {
+    _module.args.pkgsUnstable = withSystem config.nixpkgs.hostPlatform.system (
+      { pkgsUnstable }: pkgsUnstable
+    );
+  };
   perSystem =
     {
       pkgs,
@@ -47,6 +53,13 @@ in
       _module.args = {
         pkgs = pkgsBuilder {
           src = inputs.nixpkgs;
+          overlays = [
+            inputs.affinity-nix.overlays.default
+          ];
+        };
+
+        pkgsUnstable = pkgsBuilder {
+          src = inputs.unstable;
           overlays = [
             inputs.affinity-nix.overlays.default
           ];

@@ -13,7 +13,11 @@ let
 in
 {
 
-  flake.modules.nixos.msi-colgate = _: {
+  flake.modules.nixos.msi-colgate = { modulesPath, ... }: {
+    imports = [
+      (modulesPath + "/installer/scan/not-detected.nix")
+    ];
+    nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
     hardware.facter.reportPath = ./facter.json;
     hardware.enableRedistributableFirmware = true;
     hardware.amdgpu.opencl.enable = true;

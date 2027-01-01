@@ -12,20 +12,10 @@
 let
   inherit (config.meta) username;
   inherit (config.flake) wrappers;
-  nixosModules = config.flake.modules.nixos;
   flakeInputs =
     inputs._meta |> lib.filterAttrs (name: value: !(lib.hasSuffix "src" name) && value.type != "fixed");
 in
 {
-  flake.modules.nixos.readOnlyPkgs = _: {
-    # this needs to be a hardcoded system configuration
-    # do not import it in every machine
-    nixpkgs.pkgs = withSystem "x86_64-linux" ({ pkgs, ... }: pkgs); # perSystem module arguments
-    # imports = [ inputs.nixpkgs.nixosModules.readOnlyPkgs ];
-  };
-  flake.modules.nixos.tjmaxxer.imports = [ nixosModules.readOnlyPkgs ];
-  flake.modules.nixos.msi-colgate.imports = [ nixosModules.readOnlyPkgs ];
-  flake.modules.nixos.disko-elysium.imports = [ nixosModules.readOnlyPkgs ];
 
   flake.modules.nixos.pc =
     {
@@ -42,6 +32,7 @@ in
       # your system.  Help is available in the configuration.nix(5) man page
       # and in the NixOS manual (accessible by running ‘nixos-help’).
 
+      nixpkgs.pkgs = withSystem config.nixpkgs.hostPlatform.system ({ pkgs, ... }: pkgs); # perSystem module arguments
       nix.settings = {
         trusted-users = [
           username

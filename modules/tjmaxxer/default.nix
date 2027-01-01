@@ -14,11 +14,32 @@ let
 in
 {
   flake.modules.nixos.tjmaxxer =
-    { pkgs, config, ... }:
+    {
+      pkgs,
+      config,
+      modulesPath,
+      ...
+    }:
     let
       inherit (config.boot.kernelPackages) zenergy;
     in
     {
+      imports = [
+        (modulesPath + "/installer/scan/not-detected.nix")
+      ];
+      boot.initrd.availableKernelModules = [
+        "nvme"
+        "xhci_pci_prom21"
+        "ahci"
+        "xhci_pci"
+        "usbhid"
+        "usbcore"
+      ];
+      boot.initrd.kernelModules = [ ];
+      boot.kernelModules = [
+        "kvm-amd"
+        "uinput"
+      ];
       hardware.facter.reportPath = ./facter.json;
       boot.extraModulePackages = [ zenergy ];
       hardware.ckb-next.enable = true;
@@ -41,7 +62,6 @@ in
 
       # Required by OpenTabletDriver
       hardware.uinput.enable = true;
-      boot.kernelModules = [ "uinput" ];
       hardware.intel-gpu-tools.enable = true;
       hardware.graphics = {
         extraPackages = [
@@ -115,6 +135,9 @@ in
       };
 
       swapDevices = [ { device = "/dev/disk/by-partlabel/wd-swap"; } ];
+      nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+      hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+
     };
   flake.nixosConfigurations.tjmaxxer = inputs.nixpkgs.lib.nixosSystem {
     modules = lib.attrValues {

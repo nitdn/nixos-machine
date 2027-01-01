@@ -40,11 +40,15 @@ names = ["flake-compat", "cachix", "home-manager"]
 #   submodules      fetch git submodules
 #   unpack          fixed-only tarball or file
 
+[inputs.unstable]
+url = "np:nixos-unstable"
+
 [inputs.affinity-nix]
 url = "github:mrshmllow/affinity-nix"
 
 [inputs.affinity-nix.follows]
 flake-parts = "flake-parts"
+nixpkgs = "unstable"
 
 [inputs.flake-parts]
 url = "github:hercules-ci/flake-parts"

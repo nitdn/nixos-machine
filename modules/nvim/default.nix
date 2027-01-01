@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Nitesh Kumar Debnath <nitkdnath@gmail.com>
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
-_: {
+{ withSystem, ... }: {
   flake.wrappers.nvim-baseline =
     {
       wlib,
@@ -13,6 +13,7 @@ _: {
       # One spec per concern: the plugin(s) in `data`, their Lua in `config`.
       # Specs run after init.lua unless `before = [ "INIT_MAIN" ]` is set;
       # `name` + `after`/`before` order specs relative to each other.
+      package = withSystem pkgs.stdenv.hostPlatform.system ({ pkgsUnstable, ... }: pkgsUnstable.neovim);
       specs = {
         lsp = {
           data = [ pkgs.vimPlugins.nvim-lspconfig ]; # ships ready-made configs for each server
