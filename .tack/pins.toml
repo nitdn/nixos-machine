@@ -42,6 +42,7 @@ names = ["flake-compat", "cachix", "home-manager"]
 
 [inputs.affinity-nix]
 url = "github:mrshmllow/affinity-nix"
+exclude_follow = ["nixpkgs"]
 
 [inputs.affinity-nix.follows]
 flake-parts = "flake-parts"
