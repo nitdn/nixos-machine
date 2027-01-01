@@ -5,6 +5,9 @@
 {
   description = "A variety of machines powered by NixOS™";
 
+  inputs = {
+    affinity-nix.url = "github:mrshmllow/affinity-nix";
+  };
   outputs =
     { self, ... }@args:
     let
@@ -12,11 +15,14 @@
         overrides = args.tackOverrides or { };
         flakeInputs = args;
       };
-      inputs = inputs' // {
-        self = self // {
-          inherit inputs;
+      inputs =
+        args
+        // inputs'
+        // {
+          self = self // {
+            inherit inputs;
+          };
         };
-      };
 
     in
     inputs.flake-parts.lib.mkFlake

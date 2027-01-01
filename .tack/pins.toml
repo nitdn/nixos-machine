@@ -14,7 +14,7 @@ codeberg-tarball = "https://codeberg.org/{path}/archive/main.tar.gz"
 # all_follow maps input names to the top-level pin they follow
 # opt out per-input with exclude_follow
 [all_follow]
-nixpkgs = ["nixpkgs-stable", "nixpkgs-lib"]
+nixpkgs = ["nixpkgs", "nixpkgs-stable", "nixpkgs-lib"]
 # wrappers = "wrappers"
 treefmt-nix = "treefmt-nix"
 flake-parts = "flake-parts"
@@ -40,12 +40,6 @@ names = ["flake-compat", "cachix", "home-manager"]
 #   submodules      fetch git submodules
 #   unpack          fixed-only tarball or file
 
-[inputs.affinity-nix]
-url = "github:mrshmllow/affinity-nix"
-exclude_follow = ["nixpkgs"]
-
-[inputs.affinity-nix.follows]
-flake-parts = "flake-parts"
 
 [inputs.flake-parts]
 url = "github:hercules-ci/flake-parts"

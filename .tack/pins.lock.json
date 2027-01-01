@@ -1,6 +1,5 @@
 {
   "$declared": {
-    "affinity-nix": "github:mrshmllow/affinity-nix",
     "bizhub-225i": "https://dl.konicaminolta.eu/en/?tx_kmdownloadproxy_downloadproxy[fileId]=4562fe1cc1a8e069fd2f57714fd11d89&tx_kmdownloadproxy_downloadproxy[documentId]=138755&tx_kmdownloadproxy_downloadproxy[system]=KonicaMinolta&tx_kmdownloadproxy_downloadproxy[language]=EN&type=1558521685",
     "cade": "github:manic-systems/cade/",
     "celler": "github:celler-cache/celler",
@@ -18,15 +17,6 @@
     "tack": "github:manic-systems/tack",
     "treefmt-nix": "github:numtide/treefmt-nix",
     "wrappers": "github:nix-community/nix-wrapper-modules"
-  },
-  "affinity-nix": {
-    "type": "github",
-    "owner": "mrshmllow",
-    "repo": "affinity-nix",
-    "rev": "f6e626d5176f67e94d9034e5aa629a600a8c83dd",
-    "narHash": "sha256-P/nTdK9glnnyqJuicUtrE8tLzmGar/x9+2WRlqt8TMo=",
-    "lastModified": 1798501735,
-    "public": true
   },
   "bizhub-225i": {
     "type": "fixed",
