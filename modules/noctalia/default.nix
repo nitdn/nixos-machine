@@ -25,6 +25,9 @@ _: {
             pkgs.zbar
             pkgs.tesseract
           ];
+          runtimeLibs = [
+            pkgs.python314Packages.pygobject3
+          ];
           settings = {
             include.files = [ ./config.toml ];
           };
