@@ -171,10 +171,10 @@
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.3996.02a9f7a576ed/nixexprs.tar.zst?lastModified=1798627441&rev=02a9f7a576edafdffba565cbfd9fabf5996e88f6",
-    "rev": "02a9f7a576edafdffba565cbfd9fabf5996e88f6",
-    "narHash": "sha256-ZaB88LFhlg4gxD0r8PE9dGAxygc0KcbBe0xFvJL1V+I=",
-    "lastModified": 1798627441
+    "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.4395.32495c760d5d/nixexprs.tar.zst?lastModified=1798703951&rev=32495c760d5d963a175b0048d9447612acc3574f",
+    "rev": "32495c760d5d963a175b0048d9447612acc3574f",
+    "narHash": "sha256-LXfWHZlcZZwWHk3D8wGRC2qWhPIe7OzYka7wgxqxnlU=",
+    "lastModified": 1798703951
   },
   "rust-analyzer": {
     "type": "github",
