@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 let
-  nixCore = _: {
+  nixCore = { config, ... }: {
     nix.optimise.automatic = true;
     nix.settings.accept-flake-config = false;
     nix.settings.experimental-features = [
@@ -11,6 +11,8 @@ let
       "flakes"
       "pipe-operators"
     ];
+    nix.settings.extra-sandbox-paths = [ config.programs.ccache.cacheDir ];
+    programs.ccache.enable = true;
   };
 in
 {
