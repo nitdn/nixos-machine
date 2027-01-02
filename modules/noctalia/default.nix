@@ -17,6 +17,10 @@ _: {
             pkgs.ddcutil
             pkgs.glib
             pkgs.kdePackages.kdialog
+            {
+              data = pkgs.python314.withPackages (pythonPackages: [ pythonPackages.pygobject3 ]);
+              prefix = true;
+            }
             pkgs.satty
             pkgs.wl-screenrec
             pkgs.slurp
@@ -24,9 +28,6 @@ _: {
             pkgs.hyprpicker
             pkgs.zbar
             pkgs.tesseract
-          ];
-          runtimeLibs = [
-            pkgs.python314Packages.pygobject3
           ];
           settings = {
             include.files = [ ./config.toml ];
