@@ -3,22 +3,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
   inputs,
-  lib,
   ...
 }:
-let
-  zoxide_completer = /* nu */ ''
-    def "nu-complete zoxide path" [place: record] {
-      let parts = $place.command | skip 1
-
-      {
-        options: {sort: false, completion_algorithm: substring, case_sensitive: false}
-        completions: (^zoxide query --list --exclude $env.PWD -- ...$parts | lines)
-      }
-    }
-
-    def --env --wrapped z [...rest: string@"nu-complete zoxide path"] { __zoxide_z ...$rest }'';
-in
 {
   flake = {
     wrappers.nushell-pc =
@@ -30,8 +16,7 @@ in
               nativeBuildInputs = [ pkgs.zoxide ];
             }
             /* nu */ ''
-              zoxide init nushell --no-cmd > $out
-              echo ${lib.strings.escapeShellArg zoxide_completer} >> $out
+              zoxide init nushell > $out
             '';
       in
       {
